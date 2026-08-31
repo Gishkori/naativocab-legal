@@ -4,27 +4,30 @@ This repository hosts the legal documents for the **NAATI Vocab** iOS applicatio
 
 ## 📄 Documents
 
-- **[Privacy Policy](https://gishkori.github.io/naativocab-legal/privacy.html)** - Our privacy practices and data handling policies
-- **[Terms of Use](https://gishkori.github.io/naativocab-legal/terms.html)** - Terms and conditions for using the app
+- **[Privacy Policy](https://naativocab.aagstudios.com/privacy.html)** - Our privacy practices and data handling policies
+- **[Terms of Use](https://naativocab.aagstudios.com/terms.html)** - Terms and conditions for using the app
 
 ## 📱 About NAATI Vocab
 
 NAATI Vocab is an educational iOS application designed to help users learn vocabulary in seven languages — Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic, and Spanish — each paired with English, for NAATI exam preparation. The app features:
 
 - 4,200+ vocabulary terms across seven languages, each with English definitions and example sentences
-- Multiple practice modes — flashcards, quizzes, listening, typed translation, and a mock exam
-- Interactive flashcard learning system
+- Multiple practice modes — flashcards, quizzes, speed rounds, listening, and typed translation
+- Spaced repetition that schedules each word for review as you master it
 - Powerful search functionality
 - Customizable themes and appearance
-- Complete offline functionality
+- Studying works fully offline
 - No data collection or tracking
+
+The app is free to download, with an optional one-time in-app purchase ("NAATIVocab Pro") that unlocks the full vocabulary library and all practice modes.
 
 ## 🔒 Privacy First
 
 NAATI Vocab is committed to user privacy:
 - **No data collection** - We don't collect any personal information
 - **No tracking** - No analytics or third-party services
-- **Offline first** - All data stays on your device
+- **Offline study** - The vocabulary ships with the app; no connection is needed to study
+- **Your device, your data** - Everything stays on your device unless you switch on iCloud sync, which copies your progress to *your own* iCloud account and never to us
 - **No ads** - Clean, distraction-free learning experience
 
 ## 📧 Contact
@@ -41,5 +44,5 @@ NAATI Vocab is an independent educational application and is not affiliated with
 
 ---
 
-*Last Updated: 20 June 2026*
+*Last Updated: 31 August 2026*
 
