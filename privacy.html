@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - NAATI Vocab</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -27,7 +24,7 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             line-height: 1.7;
             color: var(--text-primary);
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -301,8 +298,10 @@
         }
 
         a {
-            color: white;
-            text-decoration: none;
+            color: var(--accent-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
             font-weight: 500;
             transition: opacity 0.3s ease;
         }
@@ -380,6 +379,20 @@
             box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
             transition: width 0.1s ease;
         }
+        a:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+
+        .contact-card a { color: white; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -393,7 +406,7 @@
                 <div class="meta">
                     <div class="meta-item">
                         <span>📅</span>
-                        <span>Updated: 31 August 2026</span>
+                        <span>Updated: 12 September 2026</span>
                     </div>
                     <div class="meta-item">
                         <span>⚡</span>
@@ -403,92 +416,93 @@
             </div>
         </div>
 
-        <div class="content">
-            <div class="badge">✓ Zero Data Collection</div>
-
+        <main class="content">
             <h2>Introduction</h2>
-            <p>NAATI Vocab ("we," "our," or "us") respects your privacy and is committed to protecting it through our compliance with this policy. This Privacy Policy describes our practices regarding the collection, use, and disclosure of information when you use our mobile application.</p>
+
+            <p>NAATI Vocab (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) respects your privacy and is committed to protecting it through our compliance with this policy. This Privacy Policy describes information handled by our vocabulary-learning app, optional Apple services, our support email, and these policy pages.</p>
 
             <h2>Information We Collect</h2>
-            <div class="highlight">
-                <p><strong>🎯 NAATI Vocab does NOT collect, store, or transmit any personal information to us or to any third party.</strong> There are no accounts, no analytics, and no ads. Everything the app records stays on your device, unless you choose to turn on iCloud sync — which copies your study progress to your own private iCloud account, never to us.</p>
-            </div>
 
-            <h3>What We DON'T Collect:</h3>
+            <p><strong>The app does not send your study activity to AAG Studios.</strong> It has no developer account system, advertising, or analytics SDK. Vocabulary and practice run on your device. Optional iCloud sync sends the data described below to Apple, and purchases are handled by Apple. If you contact support, we receive the information you choose to send.</p>
+
+            <h3>Information the App Does Not Send to Us</h3>
+
             <ul>
-                <li>Personal identification information (name, email, phone number, etc.)</li>
-                <li>Location data</li>
-                <li>Device information</li>
-                <li>Usage analytics</li>
-                <li>Browsing history</li>
-                <li>Any other personal data</li>
+                <li>Your vocabulary answers, learning progress, or exam goal</li>
+                <li>Your location, contacts, photos, or browsing history</li>
+                <li>Your Apple ID password or payment-card details</li>
             </ul>
 
             <h3>Local Data Storage:</h3>
-            <p>The app stores the following on your device:</p>
-            <ul>
-                <li><strong>Your settings</strong> — theme, accent colour, flashcard text size, sorting preferences, chosen language track, notification preferences, and sound and gamification options.</li>
-                <li><strong>Your learning progress</strong> — which words you have practised and your mastery level for each, XP, level, daily streaks, achievements, daily quest and drill progress, practice session history, and any exam date you set.</li>
-                <li><strong>Your purchase status</strong> — a local flag recording whether NAATIVocab Pro is unlocked. Apple's App Store, not this flag, is the authoritative record of your purchase.</li>
-            </ul>
 
-            <p><strong>This data:</strong></p>
+            <p>The app stores the following on your device:</p>
+
+            <p><strong>Your settings</strong> — theme, accent colour, flashcard text size, sorting preferences, chosen language track, notification preferences, and sound and gamification options.</p>
+
+            <p><strong>Your learning progress</strong> — which words you have practised and your mastery level for each, XP, level, daily streaks, achievements, daily quest and drill progress, daily XP history, session totals, and any exam date and type you set.</p>
+
+            <p><strong>Your purchase status</strong> — a local flag recording whether NAATIVocab Pro is unlocked. Apple&#x27;s App Store, not this flag, is the authoritative record of your purchase.</p>
+
+            <p><strong>Sync metadata</strong> — randomly generated identifiers for progress contributions, plus sync dates. These identifiers distinguish independently earned progress during iCloud merging; they are not advertising identifiers. A local checkpoint containing a random identifier and a fingerprint of saved progress helps detect restored data. The checkpoint is marked for exclusion from backups and is not included in iCloud sync records.</p>
+
+            <p><strong>This local data:</strong></p>
+
             <ul>
-                <li>Is stored on your device using Apple's standard app storage</li>
-                <li>Is not sent to us — we operate no servers and receive no copy of it</li>
-                <li>Is controlled entirely by you</li>
-                <li>Can be deleted by uninstalling the app</li>
+                <li>Is stored on your device using Apple&#x27;s standard app storage</li>
+                <li>Is not sent to our own application servers</li>
+                <li>Is used to provide your settings and learning progress</li>
+                <li>Is removed locally when you delete the app; iCloud copies, device backups, and Apple purchase records are separate</li>
             </ul>
 
             <h3>Optional iCloud Sync</h3>
-            <p>iCloud sync is <strong>turned off by default</strong>. If you enable it (Settings → iCloud Sync), the app copies your learning progress — word mastery, XP, level, streaks, session counts, and achievements — into <strong>your own private iCloud account</strong>, using Apple's iCloud key-value storage, so your progress follows you across your devices.</p>
-            <p>That data goes to your personal iCloud and is governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. It is not sent to us and we cannot read it — we operate no servers and no account system. Your settings and purchase status are not synced.</p>
-            <p>Turning the setting off stops any further syncing. You can remove data already synced by deleting the app's iCloud data from your device's iCloud storage settings.</p>
+
+            <p>iCloud sync is <strong>turned off by default</strong>. If you enable it (Settings → iCloud Sync), the app uses Apple&#x27;s iCloud key-value storage to sync word mastery, XP and daily XP history, streaks and freezes, session and answer totals, speed-round high score, achievements, daily goal level, drill completion dates, and your optional exam date and type. Records also include relevant dates, such as when a daily goal was edited or an exam goal was edited or removed, and randomly generated progress identifiers. XP records include each device’s earned contributions and identifiers for bonuses already awarded, so repeated syncing does not duplicate progress.</p>
+
+            <p>This data is stored in your iCloud account to share progress across your devices. It is governed by <a href="https://www.apple.com/legal/privacy/">Apple&#x27;s Privacy Policy</a>. AAG Studios does not receive this study data through the app. Appearance, notification preferences, selected language, daily quest progress counters, and the local Pro flag are not included in this sync. Identifiers for already-awarded quest bonuses are included in XP sync. Apple separately manages purchase entitlements through your Apple Account.</p>
+
+            <p>Turning sync off stops further app syncing; it does not erase records already in iCloud. Deleting the app does not by itself delete iCloud data, device backups, or purchase history. Apple controls those services and their storage and retention options.</p>
 
             <h2>Third-Party Services</h2>
-            <p>NAATI Vocab does NOT use any third-party analytics, advertising, or tracking services.</p>
+
+            <p>The app contains no third-party analytics, advertising, or tracking SDKs. It uses Apple services for optional iCloud sync, purchases and restoration, notifications, sound effects, and App Store review requests. The app does not record your microphone or upload spoken answers. Apple services are governed by Apple’s policies.</p>
 
             <h2>Purchases</h2>
-            <p>NAATI Vocab offers an optional one-time in-app purchase, "NAATIVocab Pro," that unlocks the full vocabulary list and all practice modes. Purchases are processed entirely by Apple through the App Store using your Apple ID. We never see or store your payment details. Apple may collect purchase information in accordance with <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. Your Pro status is stored locally on your device and recovered through Apple's standard "Restore Purchase" mechanism — it is not linked to any personal account we hold.</p>
+
+            <p>NAATI Vocab offers an optional one-time in-app purchase, &quot;NAATIVocab Pro,&quot; that unlocks the full vocabulary list and all practice modes. Purchases are processed entirely by Apple through the App Store using your Apple ID. We never see or store your payment details. Apple may collect purchase information in accordance with <a href="https://www.apple.com/legal/privacy/">Apple&#x27;s Privacy Policy</a>. Your Pro status is stored locally on your device and recovered through Apple&#x27;s standard &quot;Restore Purchase&quot; mechanism — it is not linked to any personal account we hold.</p>
 
             <h2>Data Security</h2>
-            <p>Because we operate no servers and receive no copy of your data, there is no database of ours that could be breached. Data on your device is protected by Apple's standard app storage and your device's own security. If you enable iCloud sync, that data is protected by Apple's iCloud security and your Apple ID.</p>
 
-            <h2>Children's Privacy</h2>
-            <p>Our app does not collect any personal information from anyone, including children under the age of 13. The app is suitable for all ages.</p>
+            <p>The app stores local progress using Apple’s app storage. Device security depends on your device and settings; optional cloud data is handled by Apple’s iCloud services. We do not maintain a server-side database of your learning progress.</p>
+
+            <h2>Children&#x27;s Privacy</h2>
+
+            <p>The app does not ask for a name or age and does not send learning activity to us. Its vocabulary includes adult community topics such as medical and legal situations; parents and guardians should decide whether the content is appropriate. Please avoid sending children’s personal information to support.</p>
+
+            <h2>Support and Policy Websites</h2>
+
+            <p>If you email <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>, we receive your email address, message, and any attachments you send. We use this information to respond to your request. Our email provider processes these messages; please do not include sensitive information that is unnecessary for support.</p>
+
+            <p>Opening a policy page, the App Store, or another external link connects to its hosting provider. That provider may receive ordinary web-request information such as your IP address and browser information. These policy pages contain no analytics or advertising scripts and use system fonts without loading a third-party font service.</p>
 
             <h2>Changes to This Privacy Policy</h2>
-            <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+
+            <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last Updated&quot; date.</p>
+
             <p>You are advised to review this Privacy Policy periodically for any changes.</p>
 
-            <div class="contact-card">
-                <div class="contact-card-content">
-                    <h2>📧 Contact Us</h2>
-                    <p>If you have any questions about this Privacy Policy, please contact us:</p>
+            <h2>Contact Us</h2>
 
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <div class="contact-icon">✉️</div>
-                            <div>
-                                <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 3px;">Email</div>
-                                <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">🏢</div>
-                            <div>
-                                <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 3px;">Developer</div>
-                                <div>AAG Studios, Victoria, Australia</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <p>If you have any questions about this Privacy Policy, please contact us:</p>
+
+            <p><strong>Email:</strong> <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a></p>
+
+            <p><strong>Developer:</strong> AAG Studios, Victoria, Australia</p>
+        </main>
 
         <div class="footer">
             <div class="footer-logo">📚</div>
-            <p><strong>© 2025 AAG Studios.</strong> All rights reserved.</p>
+            <nav aria-label="Legal pages"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></nav>
+            <p><strong>© 2026 AAG Studios.</strong> All rights reserved.</p>
             <p style="margin-top: 10px;">NAATI Vocab is an independent educational app and is not affiliated with NAATI.</p>
         </div>
     </div>
@@ -498,7 +512,7 @@
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
             document.getElementById('scrollIndicator').style.width = scrolled + '%';
         });
 
@@ -508,7 +522,7 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
                 }
             });
         });

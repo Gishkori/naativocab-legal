@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Use - NAATI Vocab</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -29,7 +26,7 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             line-height: 1.7;
             color: var(--text-primary);
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -321,8 +318,10 @@
         }
 
         a {
-            color: white;
-            text-decoration: none;
+            color: var(--accent-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
             font-weight: 500;
             transition: opacity 0.3s ease;
         }
@@ -400,6 +399,20 @@
             box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
             transition: width 0.1s ease;
         }
+        a:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+
+        .contact-card a { color: white; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -413,7 +426,7 @@
                 <div class="meta">
                     <div class="meta-item">
                         <span>📅</span>
-                        <span>Updated: 31 August 2026</span>
+                        <span>Updated: 5 September 2026</span>
                     </div>
                     <div class="meta-item">
                         <span>⚡</span>
@@ -423,39 +436,47 @@
             </div>
         </div>
 
-        <div class="content">
-            <div class="badge">⚖️ Legal Agreement</div>
-
+        <main class="content">
             <h2>Agreement to Terms</h2>
-            <p>By downloading, installing, or using the NAATI Vocab mobile application ("App"), you agree to be bound by these Terms of Use ("Terms"). If you do not agree to these Terms, do not use the App.</p>
+
+            <p>By downloading, installing, or using the NAATI Vocab mobile application (&quot;App&quot;), you agree to be bound by these Terms of Use (&quot;Terms&quot;). If you do not agree to these Terms, do not use the App.</p>
 
             <h2>Description of Service</h2>
-            <p>NAATI Vocab is an educational mobile application designed to help users learn vocabulary in seven languages — Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic, and Spanish — each paired with English, particularly for NAATI (National Accreditation Authority for Translators and Interpreters) exam preparation. The App provides:</p>
+
+            <p>NAATI Vocab is an educational mobile application designed to help users learn vocabulary in seven languages — Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic, and Spanish — each paired with English, including community vocabulary that may support study for NAATI (National Accreditation Authority for Translators and Interpreters). The App provides:</p>
+
             <ul>
-                <li>A comprehensive vocabulary library of over 4,200 terms across seven languages, each with English definitions and example sentences</li>
-                <li>Multiple practice modes — flashcards, quizzes, listening, and typed translation</li>
+                <li>A vocabulary library of over 4,200 terms across seven languages, each with English definitions and example sentences</li>
+                <li>Multiple practice modes — flashcards and multiple-choice quizzes</li>
                 <li>Search and sorting features</li>
                 <li>Customizable appearance settings</li>
+                <li>Vocabulary study tips and optional exam-date reminders for personal planning</li>
             </ul>
-            <p>A free version of the App provides a sample of the vocabulary and basic practice modes. A one-time, non-consumable in-app purchase ("NAATIVocab Pro") unlocks the full vocabulary library and all practice modes.</p>
+
+            <p>A free version of the App provides a sample of the vocabulary and basic practice modes. A one-time, non-consumable in-app purchase (&quot;NAATIVocab Pro&quot;) unlocks the full vocabulary library and all practice modes.</p>
+
+            <p><strong>The App is for vocabulary learning. It does not provide mock exams, simulate NAATI tests, assess interpreting performance, or predict exam results.</strong> Quizzes, XP, ranks, mastery levels, and timed rounds describe practice within the App, not official exam scores or qualifications. Exam-date reminders do not change the practice content into an exam preparation course.</p>
 
             <h2>In-App Purchases</h2>
-            <p>"NAATIVocab Pro" is a one-time purchase that unlocks Pro features permanently for the purchasing Apple ID across that user's devices. All purchases are processed by Apple through the App Store and are subject to Apple's terms; we do not process payments directly. Because the purchase is non-consumable, it can be restored at no additional cost via the "Restore Purchase" option in Settings. Refund requests are handled by Apple in accordance with App Store policy. The Pro price is shown in your local currency at the time of purchase and may change for future purchasers.</p>
 
-            <h2>Educational Purpose & Disclaimer</h2>
+            <p>&quot;NAATIVocab Pro&quot; is a one-time purchase that unlocks the offered Pro features without a subscription for the purchasing Apple Account on compatible devices, subject to Apple’s entitlement and refund rules. All purchases are processed by Apple through the App Store and are subject to Apple&#x27;s terms; we do not process payments directly. Because the purchase is non-consumable, it can be restored at no additional cost via the &quot;Restore Purchase&quot; option in Settings. You can request a refund through Apple. This process does not limit any rights or remedies that applicable consumer law gives you. The Pro price is shown in your local currency at the time of purchase and may change for future purchasers.</p>
+
+            <h2>Educational Purpose &amp; Disclaimer</h2>
 
             <h3>Not Official NAATI Material</h3>
-            <div class="highlight">
-                <p>NAATI Vocab is an <strong>independent educational tool</strong> and is NOT:</p>
-                <ul style="margin-top: 15px;">
-                    <li>Officially endorsed by NAATI</li>
-                    <li>Created by NAATI</li>
-                    <li>Affiliated with NAATI in any way</li>
-                </ul>
-            </div>
+
+            <p>NAATI Vocab is an <strong>independent educational tool</strong> and is NOT:</p>
+
+            <ul>
+                <li>Officially endorsed by NAATI</li>
+                <li>Created by NAATI</li>
+                <li>Affiliated with NAATI in any way</li>
+            </ul>
 
             <h3>No Guarantee of Exam Success</h3>
+
             <p>While we strive to provide accurate and helpful vocabulary content:</p>
+
             <ul>
                 <li>We do not guarantee that using this App will result in passing any NAATI examination</li>
                 <li>We do not guarantee the completeness or accuracy of all vocabulary content</li>
@@ -465,13 +486,17 @@
             <h2>Intellectual Property Rights</h2>
 
             <h3>App Ownership</h3>
+
             <p>The App, including all content, features, and functionality, is owned by AAG Studios and is protected by copyright, trademark, and other intellectual property laws.</p>
 
             <h3>Vocabulary Content</h3>
+
             <p>The vocabulary content provided in the App is compiled for educational purposes. While we have made efforts to ensure accuracy, the content should be used as a study aid alongside other authoritative sources.</p>
 
             <h3>Prohibited Uses</h3>
+
             <p>You may NOT:</p>
+
             <ul>
                 <li>Reverse engineer, decompile, or disassemble the App</li>
                 <li>Copy, modify, or create derivative works from the App</li>
@@ -481,7 +506,9 @@
             </ul>
 
             <h2>User Responsibilities</h2>
+
             <p>You agree to:</p>
+
             <ul>
                 <li>Use the App only for personal, non-commercial educational purposes</li>
                 <li>Not attempt to harm the App or interfere with its functionality</li>
@@ -491,7 +518,9 @@
             <h2>App Availability and Updates</h2>
 
             <h3>Availability</h3>
+
             <p>We strive to keep the App available at all times. However:</p>
+
             <ul>
                 <li>We do not guarantee uninterrupted access to the App</li>
                 <li>We may modify, suspend, or discontinue the App at any time without notice</li>
@@ -499,7 +528,9 @@
             </ul>
 
             <h3>Updates</h3>
+
             <p>We may release updates to improve functionality or fix bugs. Updates may:</p>
+
             <ul>
                 <li>Be required for continued use of the App</li>
                 <li>Change features or functionality</li>
@@ -507,12 +538,13 @@
             </ul>
 
             <h2>Limitation of Liability</h2>
-            <div class="important">
-                <p><strong>TO THE MAXIMUM EXTENT PERMITTED BY LAW:</strong></p>
-            </div>
+
+            <p>The following limitations are subject to your non-excludable consumer rights and apply only to the maximum extent permitted by law:</p>
 
             <h3>No Warranties</h3>
-            <p>The App is provided "AS IS" and "AS AVAILABLE" without any warranties of any kind, either express or implied, including but not limited to:</p>
+
+            <p>The App is provided &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; without any warranties of any kind, either express or implied, including but not limited to:</p>
+
             <ul>
                 <li>Warranties of merchantability</li>
                 <li>Fitness for a particular purpose</li>
@@ -521,17 +553,22 @@
             </ul>
 
             <h3>Limitation of Damages</h3>
+
             <p>AAG Studios shall not be liable for any:</p>
+
             <ul>
                 <li>Indirect, incidental, special, consequential, or punitive damages</li>
                 <li>Loss of profits, revenue, data, or use</li>
                 <li>Damages resulting from exam failures</li>
                 <li>Damages resulting from inaccurate vocabulary content</li>
             </ul>
-            <p>Your sole remedy for dissatisfaction with the App is to stop using it.</p>
+
+            <p>Nothing in these Terms excludes, restricts, or modifies consumer guarantees or other rights and remedies that cannot lawfully be excluded, including under the Australian Consumer Law. Any limitation in these Terms applies only to the extent permitted by law. See the <a href="https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees">ACCC’s consumer rights and guarantees guidance</a>.</p>
 
             <h2>Indemnification</h2>
-            <p>You agree to indemnify and hold harmless AAG Studios from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:</p>
+
+            <p>To the extent permitted by law and subject to your non-excludable consumer rights, you agree to indemnify and hold harmless AAG Studios from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:</p>
+
             <ul>
                 <li>Your use of the App</li>
                 <li>Your violation of these Terms</li>
@@ -539,50 +576,41 @@
             </ul>
 
             <h2>Changes to Terms</h2>
+
             <p>We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting. Your continued use of the App after changes are posted constitutes acceptance of the modified Terms.</p>
 
             <h2>Governing Law</h2>
+
             <p>These Terms shall be governed by and construed in accordance with the laws of Victoria, Australia, without regard to its conflict of law provisions.</p>
 
             <h2>Termination</h2>
+
             <p>We may terminate or suspend your access to the App immediately, without prior notice or liability, for any reason, including if you breach these Terms.</p>
+
             <p>Upon termination:</p>
+
             <ul>
                 <li>Your right to use the App will cease immediately</li>
                 <li>You must delete the App from your device</li>
             </ul>
 
             <h2>Entire Agreement</h2>
+
             <p>These Terms constitute the entire agreement between you and AAG Studios regarding the use of the App and supersede all prior agreements.</p>
 
-            <div class="contact-card">
-                <div class="contact-card-content">
-                    <h2>📧 Contact Information</h2>
-                    <p>If you have any questions about these Terms, please contact us:</p>
+            <h2>Contact Information</h2>
 
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <div class="contact-icon">✉️</div>
-                            <div>
-                                <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 3px;">Email</div>
-                                <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">🏢</div>
-                            <div>
-                                <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 3px;">Developer</div>
-                                <div>AAG Studios, Victoria, Australia</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <p>If you have any questions about these Terms, please contact us:</p>
+
+            <p><strong>Email:</strong> <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a></p>
+
+            <p><strong>Developer:</strong> AAG Studios, Victoria, Australia</p>
+        </main>
 
         <div class="footer">
             <div class="footer-logo">📚</div>
-            <p><strong>© 2025 AAG Studios.</strong> All rights reserved.</p>
+            <nav aria-label="Legal pages"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></nav>
+            <p><strong>© 2026 AAG Studios.</strong> All rights reserved.</p>
             <p style="margin-top: 10px;">NAATI Vocab is an independent educational app and is not affiliated with NAATI.</p>
         </div>
     </div>
@@ -592,7 +620,7 @@
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
             document.getElementById('scrollIndicator').style.width = scrolled + '%';
         });
 
@@ -602,7 +630,7 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
                 }
             });
         });
