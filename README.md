@@ -12,7 +12,7 @@ This repository hosts the legal documents for the **NAATI Vocab** iOS applicatio
 NAATI Vocab is an educational iOS application designed to help users learn vocabulary in seven languages — Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic, and Spanish — each paired with English, for NAATI exam preparation. The app features:
 
 - 4,200+ vocabulary terms across seven languages, each with English definitions and example sentences
-- Multiple practice modes — flashcards, quizzes, speed rounds, listening, and typed translation
+- Four practice modes — flashcards, quizzes, reverse quizzes, and speed rounds
 - Spaced repetition that schedules each word for review as you master it
 - Powerful search functionality
 - Customizable themes and appearance
