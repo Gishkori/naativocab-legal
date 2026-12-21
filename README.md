@@ -1,48 +1,36 @@
-# NAATI Vocab - Legal Documents
+# NAATI Vocab website
 
-This repository hosts the legal documents for the **NAATI Vocab** iOS application.
+This repository is the website for the **NAATI Vocab** iOS app, served by GitHub Pages at <https://naativocab.aagstudios.com>.
 
-## 📄 Documents
+## Pages
 
-- **[Privacy Policy](https://naativocab.aagstudios.com/privacy.html)** - Our privacy practices and data handling policies
-- **[Terms of Use](https://naativocab.aagstudios.com/terms.html)** - Terms and conditions for using the app
+- **[Home](https://naativocab.aagstudios.com/)** (`index.html`) - what the app is, what is free and what NAATIVocab Pro adds, and how to get support
+- **[Privacy Policy](https://naativocab.aagstudios.com/privacy.html)** (`privacy.html`)
+- **[Terms of Use](https://naativocab.aagstudios.com/terms.html)** (`terms.html`)
 
-## 📱 About NAATI Vocab
+The app links to the two policy pages from Settings and from its purchase screen, and App Review reads them. Pushing to `main` publishes.
 
-NAATI Vocab is an educational iOS application designed to help users learn vocabulary in seven languages — Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic, and Spanish — each paired with English, for NAATI exam preparation. The app features:
+## How the pages are made
 
-- 4,200+ vocabulary terms across seven languages, each with English definitions and example sentences
-- Four practice modes — flashcards, quizzes, reverse quizzes, and speed rounds
-- Spaced repetition that schedules each word for review as you master it
-- Powerful search functionality
-- Customizable themes and appearance
-- Studying works fully offline
-- No data collection or tracking
+`privacy.html` and `terms.html` are generated files. Do not edit them here. Their sources are `PRIVACY_POLICY.md`, `TERMS_OF_USE.md` and `Tools/legal_page_template.html` in the app repository. There, run `python3 Tools/render_legal_pages.py`, copy the two HTML files into this repository, and run `python3 Tools/render_legal_pages.py --check` to confirm the copies match.
 
-The app is free to download, with an optional one-time in-app purchase ("NAATIVocab Pro") that unlocks the full vocabulary library and all practice modes.
+`index.html` is written by hand and lives only here. Its header, footer and colours match the legal-page template, so change both together. The seven "interpreter" entries on it are copied from the app's vocabulary packs.
 
-## 🔒 Privacy First
+The site loads no scripts, no fonts and no other third-party resources. The Privacy Policy says so; keep it true.
 
-NAATI Vocab is committed to user privacy:
-- **No data collection** - We don't collect any personal information
-- **No tracking** - No analytics or third-party services
-- **Offline study** - The vocabulary ships with the app; no connection is needed to study
-- **Your device, your data** - Everything stays on your device unless you switch on iCloud sync, which copies your progress to *your own* iCloud account and never to us
-- **No ads** - Clean, distraction-free learning experience
+## About NAATI Vocab
 
-## 📧 Contact
+NAATI Vocab is an iPhone app for learning vocabulary in seven languages - Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic, and Spanish - each paired with English, including community vocabulary useful when studying for the NAATI CCL test. It does not offer mock exams or predict exam results.
 
-**Developer:** AAG Studios
+The app is free to download, with an optional one-time in-app purchase ("NAATIVocab Pro") that unlocks the full vocabulary library and the Reverse Quiz and Speed Round modes.
+
+## Contact
+
+**Developer:** AAG Studios, Victoria, Australia
 **Email:** naativocab@gmail.com
-**Location:** Victoria, Australia
 
-## ⚖️ Legal
+## Legal
 
-© 2025 AAG Studios. All rights reserved.
+© 2026 AAG Studios. All rights reserved.
 
 NAATI Vocab is an independent educational application and is not affiliated with, endorsed by, or connected to NAATI (National Accreditation Authority for Translators and Interpreters).
-
----
-
-*Last Updated: 31 August 2026*
-
