@@ -4,7 +4,11 @@ This repository is the website for the **NAATI Vocab** iOS app, served by GitHub
 
 ## Pages
 
-- **[Home](https://naativocab.aagstudios.com/)** (`index.html`) - what the app is, what is free and what NAATIVocab Pro adds, and how to get support
+- **[Home](https://naativocab.aagstudios.com/)** (`index.html`)
+- **[Features](https://naativocab.aagstudios.com/features.html)** (`features.html`) - everything in the app, tab by tab
+- **[Languages](https://naativocab.aagstudios.com/languages.html)** (`languages.html`) - the seven language tracks, entry counts and sample entries
+- **[Free and Pro](https://naativocab.aagstudios.com/pro.html)** (`pro.html`) - what is free and what the one-time NAATIVocab Pro purchase adds
+- **[Support](https://naativocab.aagstudios.com/support.html)** (`support.html`) - contact address and answers
 - **[Privacy Policy](https://naativocab.aagstudios.com/privacy.html)** (`privacy.html`)
 - **[Terms of Use](https://naativocab.aagstudios.com/terms.html)** (`terms.html`)
 
@@ -12,11 +16,13 @@ The app links to the two policy pages from Settings and from its purchase screen
 
 ## How the pages are made
 
-`privacy.html` and `terms.html` are generated files. Do not edit them here. Their sources are `PRIVACY_POLICY.md`, `TERMS_OF_USE.md` and `Tools/legal_page_template.html` in the app repository. There, run `python3 Tools/render_legal_pages.py`, copy the two HTML files into this repository, and run `python3 Tools/render_legal_pages.py --check` to confirm the copies match.
+Every HTML file here, `sitemap.xml` and `robots.txt` are generated. Do not edit them in this repository: the next build overwrites them.
 
-`index.html` is written by hand and lives only here. Its header, footer and colours match the legal-page template, so change both together. The seven "interpreter" entries on it are copied from the app's vocabulary packs.
+The sources are in the app repository: `Website/layout.html`, `Website/site.css`, `Website/pages/*.html`, `PRIVACY_POLICY.md` and `TERMS_OF_USE.md`. There, `python3 Tools/build_site.py` writes the site into this repository, and `python3 Tools/build_site.py --check` confirms that what is here matches the sources. Entry counts, sample entries, ranks and achievements are read from the app at build time.
 
-The site loads no scripts, no fonts and no other third-party resources. The Privacy Policy says so; keep it true.
+`assets/` holds the screenshots, icons, Apple's App Store badge and the sharing card. `python3 Tools/prepare_site_images.py` in the app repository writes them.
+
+The site loads no scripts, no fonts and no other third-party resources. The Privacy Policy says so; the check enforces it.
 
 ## About NAATI Vocab
 

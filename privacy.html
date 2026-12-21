@@ -5,145 +5,360 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy Policy - NAATI Vocab</title>
     <meta name="description" content="What NAATI Vocab stores on your device, what optional iCloud sync sends to Apple, and what the app never sends to its developer.">
-    <link rel="icon" href="icon-192.png">
-    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NAATI Vocab">
+    <meta property="og:title" content="Privacy Policy">
+    <meta property="og:description" content="What NAATI Vocab stores on your device, what optional iCloud sync sends to Apple, and what the app never sends to its developer.">
+    <meta property="og:url" content="https://naativocab.aagstudios.com/privacy.html">
+    <meta property="og:image" content="https://naativocab.aagstudios.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#010d19">
+    <link rel="canonical" href="https://naativocab.aagstudios.com/privacy.html">
+    <link rel="icon" href="assets/icon-64.png">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
     <style>
-        /* Colours are sampled from the app icon. System fonts only: the Privacy
-           Policy says this site loads no third-party font service and no scripts. */
+        /* NAATI Vocab website. Inlined into every page by Tools/build_site.py.
+           The site wears the app's own surface: night navy, system blue, the system typeface.
+           No web fonts and no scripts: the Privacy Policy says so. */
+
         :root {
             color-scheme: light dark;
-            --paper: #f6f6fb;
-            --surface: #ffffff;
-            --ink: #1b1a3a;
-            --muted: #56547a;
-            --rule: #d8d8e8;
-            --link: #2e52ba;
-            --mark: #2e52ba;
-            --focus: #b4500f;
-            --display: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", Corbel, Roboto, "Helvetica Neue", sans-serif;
-            --text: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+            --night: #010d19;
+            --night-2: #0a1a2c;
+            --tile: #010d19;
+            --tile-hover: #0a1a2c;
+            --night-line: rgba(255, 255, 255, 0.14);
+            --on-night: #f3f7fc;
+            --on-night-muted: #a9b8cb;
+            --page: #ffffff;
+            --band: #f3f6fb;
+            --card: #ffffff;
+            --ink: #0b1626;
+            --muted: #536074;
+            --line: #dfe5ee;
+            --blue: #0a84ff;
+            --blue-fill: #006fe0;
+            --blue-fill-hover: #005fc2;
+            --blue-text: #0a63c9;
+            --blue-soft: #e8f2ff;
+            --focus: #0a63c9;
+            --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            --wrap: 70rem;
+            --prose: 40rem;
+            --gap: clamp(4rem, 9vw, 7rem);
+            --r-s: 0.75rem;
+            --r-m: 1.25rem;
+            --r-l: 1.75rem;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --paper: #14132b;
-                --surface: #1e1d42;
-                --ink: #ecebf8;
-                --muted: #aaa8ca;
-                --rule: #35345e;
-                --link: #a9bcff;
-                --mark: #7f9bf5;
-                --focus: #f6a468;
+                --page: #06111f;
+                --band: #0b1929;
+                --card: #0f2034;
+                --ink: #eef3fa;
+                --muted: #9fb0c6;
+                --line: #1c2c40;
+                --blue-text: #6cb2ff;
+                --blue-soft: #0f2a47;
+                --focus: #6cb2ff;
+                --tile: #0f2034;
+                --tile-hover: #16304d;
             }
         }
 
         *, *::before, *::after { box-sizing: border-box; }
-
-        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
 
         body {
             margin: 0;
-            background: var(--paper);
+            background: var(--page);
             color: var(--ink);
-            font-family: var(--text);
+            font-family: var(--font);
             font-size: 1.0625rem;
-            line-height: 1.65;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--blue-text); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
         a:hover { text-decoration-thickness: 2px; }
-        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+        h1, h2, h3, h4, p, ul, ol, dl, figure, table { margin: 0; }
+        ul, ol { padding: 0; list-style: none; }
 
-        .skip { position: absolute; left: -999rem; top: 0; padding: 0.75rem 1rem; background: var(--surface); }
-        .skip:focus { left: 0.5rem; top: 0.5rem; z-index: 10; }
+        .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .skip { position: absolute; left: -999rem; top: 0; z-index: 30; padding: 0.75rem 1rem; background: var(--card); color: var(--ink); }
+        .skip:focus { left: 0.5rem; top: 0.5rem; }
 
-        .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+        /* Type */
+        h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+        h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+        h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+        .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; }
+        .small { font-size: 0.875rem; line-height: 1.5; }
+        .muted { color: var(--muted); }
 
-        .site-header { border-bottom: 1px solid var(--rule); font-family: var(--display); }
-        .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem; }
-        .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.5rem; color: var(--ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+        /* Navigation */
+        .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+        .nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; }
+        .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.75rem; color: var(--ink); font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
         .brand img { width: 2rem; height: 2rem; border-radius: 22.5%; }
-        .site-nav { display: flex; gap: 1.25rem; }
-        .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: 0.9375rem; text-decoration: none; }
-        .site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); }
-        .site-nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--mark); }
+        .nav-links { display: flex; gap: 0; order: 3; width: 100%; margin: 0 -0.6rem; padding-bottom: 0.35rem; overflow-x: auto; }
+        .nav-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.6rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+        .nav-links a[aria-current] { box-shadow: inset 0 -2px 0 var(--blue); }
+        .pill { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; background: var(--blue-fill); color: #fff; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+        .pill:hover { background: var(--blue-fill-hover); }
+        @media (min-width: 48rem) {
+            .nav-links { order: 0; width: auto; margin: 0 0 0 auto; padding-bottom: 0; overflow: visible; }
+            .nav-links a { min-height: 3.75rem; padding: 0 0.85rem; font-size: 0.9375rem; }
+        }
 
-        .doc-head { padding: 3rem 0 2rem; }
-        h1, h2, h3 { font-family: var(--display); line-height: 1.2; }
-        h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
-        .doc-dates { margin: 0.9rem 0 0; color: var(--muted); font-family: var(--display); font-size: 0.9375rem; }
+        /* Screenshots: bare captures, device-shaped corners, no drawn phone. */
+        .shot { position: relative; }
+        .shot img { width: 100%; border-radius: 12% / 5.52%; border: 1px solid var(--night-line); background: var(--night); box-shadow: 0 1.5rem 3rem rgba(1, 13, 25, 0.35); }
 
-        .doc-layout { padding-bottom: 5rem; }
-        .doc { max-width: 40rem; }
-        .doc section { scroll-margin-top: 1.5rem; }
-        .doc h2 { margin: 3rem 0 0.75rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-        .doc h3 { margin: 2rem 0 0.5rem; font-size: 1.125rem; font-weight: 600; }
-        .doc p { margin: 0 0 1rem; }
-        .doc ul { margin: 0 0 1rem; padding-left: 1.25rem; }
-        .doc li { margin: 0.35rem 0; padding-left: 0.2rem; }
-        .doc li::marker { color: var(--muted); }
+        /* The app Store badge is Apple's artwork: fixed size, clear space, no effects. */
+        .badge { display: inline-block; padding: 0.75rem 0; line-height: 0; border-radius: 0.5rem; }
+        .badge img { height: 3.25rem; width: auto; }
 
-        /* The short version comes first; the full text below it governs. */
-        #in-short { margin-bottom: 1rem; padding: 1.5rem 1.5rem 0.75rem; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--mark); border-radius: 0.5rem; }
-        #in-short h2 { margin-top: 0; font-size: 1.25rem; }
-        #in-short p:last-child { color: var(--muted); font-size: 0.9375rem; }
+        /* Hero */
+        .hero { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); }
+        .hero::after { content: ""; position: absolute; right: -20%; bottom: -55%; width: 90%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(240, 138, 62, 0.34), rgba(52, 46, 120, 0.3) 55%, transparent); pointer-events: none; }
+        .hero .wrap { position: relative; z-index: 1; display: grid; gap: 3rem; padding-top: clamp(3rem, 8vw, 5.5rem); padding-bottom: clamp(3rem, 8vw, 5.5rem); }
+        .hero .lede { margin-top: 1.5rem; max-width: 34rem; color: var(--on-night-muted); }
+        .hero .badge { margin-top: 1.5rem; }
+        .hero-facts { margin-top: 0.75rem; max-width: 30rem; color: var(--on-night-muted); font-size: 0.9375rem; line-height: 1.5; }
+        .hero-facts strong { color: var(--on-night); font-weight: 600; }
+        .hero-shots { display: flex; justify-content: center; align-items: flex-start; padding-bottom: 4%; }
+        .hero-shots .shot { flex: 0 0 36%; margin-top: 9%; }
+        .hero-shots .shot:nth-child(2) { z-index: 1; margin: 0 -4%; }
+        @media (min-width: 62rem) {
+            .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 3rem; align-items: center; }
+        }
 
-        .toc { font-family: var(--display); font-size: 0.9375rem; }
-        .toc ol { margin: 0; padding: 0; list-style: none; }
+        /* Sections */
+        .section { padding: var(--gap) 0; }
+        .section.band { background: var(--band); }
+        .section-head { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+        .section-head p { margin-top: 1rem; color: var(--muted); }
+
+        /* Seven scripts: the one loud element. */
+        .scripts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        .scripts li { display: flex; }
+        .scripts a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 9.5rem; padding: 1.1rem 1.1rem 1rem; background: var(--tile); color: var(--on-night); border-radius: var(--r-m); text-decoration: none; }
+        .scripts a:hover { background: var(--tile-hover); }
+        .scripts a:hover .script-name { text-decoration: underline; text-underline-offset: 0.2em; }
+        .scripts .script-word { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 600; line-height: 1.5; color: #fff; text-align: left; }
+        .scripts .script-word[lang="ur"] { font-size: clamp(1.5rem, 4.4vw, 2.2rem); line-height: 1.9; }
+        .script-name { display: block; font-weight: 600; }
+        .script-meta { display: block; color: var(--on-night-muted); font-size: 0.875rem; }
+        .scripts li:last-child a { background: var(--blue-fill); }
+        .scripts li:last-child a:hover { background: var(--blue-fill-hover); }
+        .scripts li:last-child .script-meta { color: #fff; }
+        @media (min-width: 40rem) { .scripts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+        /* Feature rows */
+        .rows { display: grid; gap: var(--gap); }
+        .row { display: grid; gap: 2rem; align-items: center; }
+        .row-text { max-width: 34rem; }
+        .row-text h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); letter-spacing: -0.02em; }
+        .row-text p { margin-top: 1rem; color: var(--muted); }
+        .row-text .more { margin-top: 1.25rem; font-weight: 600; }
+        .stage { display: flex; justify-content: center; align-items: flex-start; gap: 5%; padding: clamp(1.5rem, 5vw, 3rem); background: var(--night); border-radius: var(--r-l); }
+        .stage .shot { width: min(62%, 17rem); }
+        .stage.pair .shot { width: 46%; max-width: 17rem; }
+        .stage .shot img { box-shadow: none; }
+        .ticks { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+        .ticks li { position: relative; padding-left: 1.6rem; }
+        .ticks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
+        .ticks b { font-weight: 600; }
+        .tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); font-size: 0.75rem; font-weight: 600; vertical-align: 0.1em; }
+        @media (min-width: 56rem) {
+            .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5rem); }
+            .row:nth-child(even) .stage { order: 2; }
+        }
+
+        /* Card grid */
+        .cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+        .cards a { display: block; height: 100%; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); color: inherit; text-decoration: none; }
+        .cards a:hover { border-color: var(--blue); }
+        .cards h3 { font-size: 1.0625rem; }
+        .cards p { margin-top: 0.35rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+        /* Tables */
+        .table-scroll { overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+        th, td { padding: 0.75rem 0.9rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        thead th { border-bottom: 2px solid var(--ink); font-weight: 600; white-space: nowrap; }
+        tbody th { font-weight: 600; }
+        table.wide { font-size: 0.875rem; }
+        table.wide thead th { white-space: normal; vertical-align: bottom; }
+        table.wide th, table.wide td { padding-right: 0.5rem; }
+        td.num, th.num { text-align: right; padding-right: 0; padding-left: 0.9rem; }
+        td.num + td:not(.num), th.num + th:not(.num) { padding-left: 2rem; }
+        .plans tbody th { width: 34%; }
+        .plans td { width: 33%; }
+        .plans .no { color: var(--muted); }
+        .plans thead th:last-child { color: var(--blue-text); }
+
+        /* Statements and limits */
+        .points { display: grid; gap: 1.5rem; }
+        .points h3 { font-size: 1.0625rem; }
+        .points p { margin-top: 0.35rem; color: var(--muted); }
+        @media (min-width: 48rem) { .points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+        .split { display: grid; gap: 2rem; }
+        @media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(2.5rem, 6vw, 5rem); } }
+
+        /* Closing call to action */
+        .cta { background: var(--night); color: var(--on-night); text-align: center; }
+        .cta img.app-icon { width: 5.5rem; height: 5.5rem; margin: 0 auto 1.5rem; border-radius: 22.5%; }
+        .cta p { max-width: 32rem; margin: 1rem auto 0; color: var(--on-night-muted); }
+        .cta .badge { margin-top: 1.25rem; }
+
+        /* Inner page header */
+        .page-head { background: var(--night); color: var(--on-night); }
+        .page-head .wrap { padding-top: clamp(2.5rem, 7vw, 4.5rem); padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+        .page-head h1 { font-size: clamp(2.4rem, 5.5vw, 3.75rem); max-width: 18em; }
+        .page-head .lede { margin-top: 1.25rem; max-width: 38rem; color: var(--on-night-muted); }
+
+        /* Long pages: contents on the side, sections on the right. */
+        .doc-layout { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: var(--gap); }
+        .toc { font-size: 0.9375rem; }
         .toc a { display: block; padding: 0.4rem 0; color: var(--muted); line-height: 1.35; text-decoration: none; }
         .toc a:hover { color: var(--ink); text-decoration: underline; }
-        .toc-title { margin: 0 0 0.5rem; color: var(--ink); font-weight: 600; }
+        .toc-title { margin-bottom: 0.5rem; font-weight: 600; }
         .toc-side { display: none; }
-        .toc-inline { margin-bottom: 1.5rem; border: 1px solid var(--rule); border-radius: 0.5rem; background: var(--surface); }
-        .toc-inline summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: 0 1rem; color: var(--ink); font-weight: 600; cursor: pointer; list-style: none; }
+        .toc-inline { margin-bottom: 2rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+        .toc-inline summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: 0 1rem; font-weight: 600; cursor: pointer; list-style: none; }
         .toc-inline summary::-webkit-details-marker { display: none; }
         .toc-inline summary::after { content: ""; width: 0.5rem; height: 0.5rem; margin-right: 0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-25%); }
         .toc-inline[open] summary::after { transform: rotate(-135deg) translateY(-25%); }
         .toc-inline ol { padding: 0 1rem 0.75rem; }
-        .toc-inline a { padding: 0.7rem 0; }
-
-        @media (min-width: 60rem) {
-            .doc-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
-            .toc-side { display: block; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; }
+        .toc-inline a { padding: 0.65rem 0; }
+        @media (min-width: 62rem) {
+            .doc-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+            .toc-side { display: block; position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
             .toc-inline { display: none; }
-            .doc > section:first-of-type h2 { margin-top: 0; }
         }
 
-        .site-footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-family: var(--display); font-size: 0.875rem; line-height: 1.5; }
-        .site-footer p { margin: 0 0 0.5rem; max-width: 40rem; }
-        .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 0.75rem; }
-        .site-footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+        /* Prose used by Features, Languages, Pro, Support and the legal pages */
+        .doc { min-width: 0; }
+        .doc > section { padding-bottom: clamp(2.5rem, 6vw, 4rem); margin-bottom: clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid var(--line); }
+        .doc > section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+        .doc h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+        .doc h3 { margin-top: 2rem; }
+        .doc h2 + h3 { margin-top: 1.25rem; }
+        .doc p, .doc ul.list, .doc ol.list, .doc dl, .doc .table-scroll, .doc details.more { margin-top: 1rem; }
+        .doc p, .doc ul.list, .doc ol.list, .doc dl { max-width: var(--prose); }
+        .doc ul.list { padding-left: 1.25rem; list-style: disc; }
+        .doc ul.list li { margin: 0.35rem 0; padding-left: 0.2rem; }
+        .doc ul.list li::marker { color: var(--muted); }
+        .doc dt { margin-top: 1rem; font-weight: 600; }
+        .doc dd { margin: 0.15rem 0 0; color: var(--muted); }
+        .with-shot { display: grid; gap: 2rem; align-items: start; }
+        .with-shot + .with-shot { margin-top: 2.5rem; }
+        @media (min-width: 52rem) {
+            .with-shot { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; }
+            .with-shot .stage { padding: 1.25rem; border-radius: var(--r-m); }
+            .with-shot .stage .shot { width: 100%; }
+            /* Two screenshots need the full width, so they sit under the text. */
+            .with-shot .stage.pair { grid-column: 1 / -1; padding: 2rem; }
+            .with-shot > div:has(+ .stage.pair) { grid-column: 1 / -1; }
+            .with-shot .stage.pair .shot { width: 15rem; }
+        }
+        details.more { border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+        details.more summary { display: flex; align-items: center; min-height: 3rem; padding: 0 1rem; font-weight: 600; cursor: pointer; }
+        details.more > .table-scroll, details.more > p { margin: 0; padding: 0 1rem 1rem; }
+        .note { margin-top: 1.25rem; padding: 1rem 1.25rem; max-width: var(--prose); background: var(--blue-soft); border-radius: var(--r-s); font-size: 0.9375rem; }
+
+        /* Languages page */
+        .lang-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+        .lang-native { color: var(--muted); font-size: 1.5rem; font-weight: 500; }
+        .samples { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+        .sample { padding: 1.1rem 1.25rem; background: var(--night); color: var(--on-night); border-radius: var(--r-m); }
+        .sample .term { font-size: 1.6rem; font-weight: 600; line-height: 1.6; color: #fff; }
+        .sample .meaning { color: #8cc4ff; font-weight: 600; }
+        .sample .ex { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.8; }
+        .sample .ex-en { margin-top: 0.25rem; color: var(--on-night-muted); font-size: 0.9375rem; }
+        .sample p { max-width: none; margin-top: 0; }
+        [lang="ur"] { line-height: 2.1; }
+
+        /* Support */
+        .contact { margin-top: 1.25rem; display: grid; gap: 0.5rem; padding: 1.5rem; background: var(--band); border-radius: var(--r-m); max-width: var(--prose); }
+        .contact a { font-size: 1.25rem; font-weight: 600; }
+        .faq h3 { margin-top: 2.25rem; }
+        .faq h3:first-of-type { margin-top: 1.25rem; }
+
+        /* Legal */
+        .legal .doc section { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; scroll-margin-top: 5.5rem; }
+        .legal .doc h2 { margin-top: 3rem; font-size: 1.5rem; }
+        .legal .doc h3 { margin-top: 2rem; font-size: 1.125rem; }
+        .legal .doc ul { max-width: var(--prose); margin-top: 1rem; padding-left: 1.25rem; list-style: disc; }
+        .legal .doc li { margin: 0.35rem 0; padding-left: 0.2rem; }
+        .legal .doc li::marker { color: var(--muted); }
+        #in-short { max-width: 44rem; padding: 1.5rem 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--r-s); }
+        .legal .doc #in-short h2 { margin-top: 0; font-size: 1.25rem; }
+        #in-short p:last-child { color: var(--muted); font-size: 0.9375rem; }
+        @media (min-width: 62rem) { .legal .doc > section:nth-of-type(2) h2 { margin-top: 2.5rem; } }
+
+        /* Footer */
+        .footer { border-top: 1px solid var(--line); background: var(--band); color: var(--muted); font-size: 0.9375rem; }
+        .footer .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+        .footer-cols { display: grid; gap: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .footer-brand { grid-column: 1 / -1; max-width: 22rem; }
+        .footer-brand .brand { min-height: 0; margin-bottom: 0.75rem; }
+        .footer h2 { margin-bottom: 0.5rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
+        .footer li a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--muted); text-decoration: none; }
+        .footer li a:hover { color: var(--ink); text-decoration: underline; }
+        .footer-legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.55; }
+        .footer-legal p { max-width: 52rem; margin-top: 0.5rem; }
+        @media (min-width: 48rem) {
+            .footer-cols { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+            .footer-brand { grid-column: auto; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .pill, .cards a, .scripts a { transition: background-color 0.15s ease, border-color 0.15s ease; }
+        }
 
         @media print {
-            :root { --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --link: #000; --rule: #999; --mark: #000; }
-            .site-nav, .toc, .skip, .site-footer nav { display: none; }
-            .doc-layout { display: block; padding-bottom: 0; }
-            .doc { max-width: none; }
+            :root { --page: #fff; --band: #fff; --card: #fff; --ink: #000; --muted: #333; --line: #999; --blue-text: #000; }
+            .nav, .toc, .skip, .footer-cols, .cta { display: none; }
+            .page-head { background: #fff; color: #000; }
+            .page-head .lede { color: #333; }
+            .doc-layout { display: block; }
             body { font-size: 11pt; }
         }
     </style>
 </head>
 <body>
-    <a class="skip" href="#content">Skip to the text</a>
+    <a class="skip" href="#content">Skip to the content</a>
 
-    <header class="site-header">
+    <header class="nav">
         <div class="wrap">
-            <a class="brand" href="./"><img src="icon-192.png" alt="" width="32" height="32">NAATI Vocab</a>
-            <nav class="site-nav" aria-label="Site">
-                <a href="privacy.html" aria-current="page">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="./#support">Support</a>
+            <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">NAATI Vocab</a>
+            <nav class="nav-links" aria-label="Site">
+                <a href="features.html">Features</a>
+                <a href="languages.html">Languages</a>
+                <a href="pro.html">Free and Pro</a>
+                <a href="support.html">Support</a>
             </nav>
+            <a class="pill" href="https://apps.apple.com/app/id6745554972">Get the app</a>
         </div>
     </header>
 
-    <main id="content" class="wrap">
-        <div class="doc-head">
-            <h1>Privacy Policy</h1>
-            <p class="doc-dates">Updated 21 December 2026. In effect since 4 November 2025.</p>
+    <main id="content">
+        <div class="page-head">
+            <div class="wrap">
+                <h1>Privacy Policy</h1>
+                <p class="lede">Updated 21 December 2026. In effect since 4 November 2025.</p>
+            </div>
         </div>
-
-        <div class="doc-layout">
+        <div class="wrap doc-layout legal">
             <nav class="toc toc-side" aria-label="On this page">
                 <p class="toc-title">On this page</p>
                 <ol>
@@ -158,23 +373,21 @@
                     <li><a href="#contact-us">Contact Us</a></li>
                 </ol>
             </nav>
-
             <article class="doc">
                 <details class="toc toc-inline">
                     <summary>On this page</summary>
-                <ol>
-                    <li><a href="#introduction">Introduction</a></li>
-                    <li><a href="#information-we-collect">Information We Collect</a></li>
-                    <li><a href="#third-party-services">Third-Party Services</a></li>
-                    <li><a href="#purchases">Purchases</a></li>
-                    <li><a href="#data-security">Data Security</a></li>
-                    <li><a href="#childrens-privacy">Children&#x27;s Privacy</a></li>
-                    <li><a href="#support-and-policy-websites">Support and Policy Websites</a></li>
-                    <li><a href="#changes-to-this-privacy-policy">Changes to This Privacy Policy</a></li>
-                    <li><a href="#contact-us">Contact Us</a></li>
-                </ol>
+                    <ol>
+                        <li><a href="#introduction">Introduction</a></li>
+                        <li><a href="#information-we-collect">Information We Collect</a></li>
+                        <li><a href="#third-party-services">Third-Party Services</a></li>
+                        <li><a href="#purchases">Purchases</a></li>
+                        <li><a href="#data-security">Data Security</a></li>
+                        <li><a href="#childrens-privacy">Children&#x27;s Privacy</a></li>
+                        <li><a href="#support-and-policy-websites">Support and Policy Websites</a></li>
+                        <li><a href="#changes-to-this-privacy-policy">Changes to This Privacy Policy</a></li>
+                        <li><a href="#contact-us">Contact Us</a></li>
+                    </ol>
                 </details>
-
                 <section id="in-short">
                 <h2>In short</h2>
 
@@ -274,7 +487,7 @@
 
                 <p>If you email <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>, we receive your email address, message, and any attachments you send. We use this information to respond to your request. Our email provider processes these messages; please do not include sensitive information that is unnecessary for support.</p>
 
-                <p>Opening a policy page, the App Store, or another external link connects to its hosting provider. That provider may receive ordinary web-request information such as your IP address and browser information. This website (the home page and these policy pages) contains no analytics or advertising scripts and uses system fonts without loading a third-party font service.</p>
+                <p>Opening a policy page, the App Store, or another external link connects to its hosting provider. That provider may receive ordinary web-request information such as your IP address and browser information. This website (every page, including these policy pages) contains no analytics or advertising scripts and uses system fonts without loading a third-party font service.</p>
 
                 </section>
 
@@ -301,16 +514,43 @@
         </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="footer">
         <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="./">Home</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms of Use</a>
-                <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>
-            </nav>
-            <p>© 2026 AAG Studios, Victoria, Australia.</p>
-            <p>NAATI Vocab is an independent study tool. It is not affiliated with, endorsed by, or connected to NAATI (the National Accreditation Authority for Translators and Interpreters).</p>
+            <div class="footer-cols">
+                <div class="footer-brand">
+                    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">NAATI Vocab</a>
+                    <p>Community vocabulary in seven languages, each paired with English. For iPhone.</p>
+                </div>
+                <nav aria-labelledby="foot-app">
+                    <h2 id="foot-app">The app</h2>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="languages.html">Languages</a></li>
+                        <li><a href="pro.html">Free and Pro</a></li>
+                        <li><a href="https://apps.apple.com/app/id6745554972">View on the App Store</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="foot-help">
+                    <h2 id="foot-help">Help</h2>
+                    <ul>
+                        <li><a href="support.html">Support and questions</a></li>
+                        <li><a href="support.html#restore">Restore a purchase</a></li>
+                        <li><a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="foot-legal">
+                    <h2 id="foot-legal">Legal</h2>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-legal">
+                <p>© 2026 AAG Studios, Victoria, Australia.</p>
+                <p>NAATI Vocab is an independent study tool. It is not affiliated with, endorsed by, or connected to NAATI (the National Accreditation Authority for Translators and Interpreters).</p>
+                <p>Apple, the Apple logo, iPhone and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+            </div>
         </div>
     </footer>
 </body>

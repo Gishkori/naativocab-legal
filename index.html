@@ -3,406 +3,594 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NAATI Vocab - CCL vocabulary in seven languages</title>
-    <meta name="description" content="NAATI Vocab is an iPhone app with 4,250 community vocabulary entries in Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic and Spanish, each paired with English.">
+    <title>NAATI Vocab - CCL vocabulary in seven languages, for iPhone</title>
+    <meta name="description" content="NAATI Vocab for iPhone: 4,250 community vocabulary entries in Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic and Spanish, each with an English meaning and an example sentence in both languages.">
     <meta name="apple-itunes-app" content="app-id=6745554972">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NAATI Vocab">
     <meta property="og:title" content="NAATI Vocab">
-    <meta property="og:description" content="Community vocabulary in seven languages, each paired with English. An iPhone app for people studying for the NAATI CCL test.">
+    <meta property="og:description" content="NAATI Vocab for iPhone: 4,250 community vocabulary entries in Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic and Spanish, each with an English meaning and an example sentence in both languages.">
     <meta property="og:url" content="https://naativocab.aagstudios.com/">
-    <meta property="og:image" content="https://naativocab.aagstudios.com/icon-192.png">
+    <meta property="og:image" content="https://naativocab.aagstudios.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#010d19">
     <link rel="canonical" href="https://naativocab.aagstudios.com/">
-    <link rel="icon" href="icon-192.png">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="assets/icon-64.png">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
     <style>
-        /* Colours are sampled from the app icon. System fonts only: the Privacy
-           Policy says this site loads no third-party font service and no scripts.
-           The shared rules match Tools/legal_page_template.html in the app repo. */
+        /* NAATI Vocab website. Inlined into every page by Tools/build_site.py.
+           The site wears the app's own surface: night navy, system blue, the system typeface.
+           No web fonts and no scripts: the Privacy Policy says so. */
+
         :root {
             color-scheme: light dark;
-            --paper: #f6f6fb;
-            --surface: #ffffff;
-            --ink: #1b1a3a;
-            --muted: #56547a;
-            --rule: #d8d8e8;
-            --link: #2e52ba;
-            --mark: #2e52ba;
-            --focus: #b4500f;
-            --panel: #342e78;
-            --panel-ink: #ffffff;
-            --panel-muted: #cfcdee;
-            --panel-rule: rgba(255, 255, 255, 0.18);
-            --ember: #f08a3e;
-            --display: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", Corbel, Roboto, "Helvetica Neue", sans-serif;
-            --text: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+            --night: #010d19;
+            --night-2: #0a1a2c;
+            --tile: #010d19;
+            --tile-hover: #0a1a2c;
+            --night-line: rgba(255, 255, 255, 0.14);
+            --on-night: #f3f7fc;
+            --on-night-muted: #a9b8cb;
+            --page: #ffffff;
+            --band: #f3f6fb;
+            --card: #ffffff;
+            --ink: #0b1626;
+            --muted: #536074;
+            --line: #dfe5ee;
+            --blue: #0a84ff;
+            --blue-fill: #006fe0;
+            --blue-fill-hover: #005fc2;
+            --blue-text: #0a63c9;
+            --blue-soft: #e8f2ff;
+            --focus: #0a63c9;
+            --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            --wrap: 70rem;
+            --prose: 40rem;
+            --gap: clamp(4rem, 9vw, 7rem);
+            --r-s: 0.75rem;
+            --r-m: 1.25rem;
+            --r-l: 1.75rem;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --paper: #14132b;
-                --surface: #1e1d42;
-                --ink: #ecebf8;
-                --muted: #aaa8ca;
-                --rule: #35345e;
-                --link: #a9bcff;
-                --mark: #7f9bf5;
-                --focus: #f6a468;
-                --panel: #2a2766;
+                --page: #06111f;
+                --band: #0b1929;
+                --card: #0f2034;
+                --ink: #eef3fa;
+                --muted: #9fb0c6;
+                --line: #1c2c40;
+                --blue-text: #6cb2ff;
+                --blue-soft: #0f2a47;
+                --focus: #6cb2ff;
+                --tile: #0f2034;
+                --tile-hover: #16304d;
             }
         }
 
         *, *::before, *::after { box-sizing: border-box; }
-
-        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
 
         body {
             margin: 0;
-            background: var(--paper);
+            background: var(--page);
             color: var(--ink);
-            font-family: var(--text);
+            font-family: var(--font);
             font-size: 1.0625rem;
-            line-height: 1.65;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--blue-text); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
         a:hover { text-decoration-thickness: 2px; }
-        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+        h1, h2, h3, h4, p, ul, ol, dl, figure, table { margin: 0; }
+        ul, ol { padding: 0; list-style: none; }
 
-        .skip { position: absolute; left: -999rem; top: 0; padding: 0.75rem 1rem; background: var(--surface); }
-        .skip:focus { left: 0.5rem; top: 0.5rem; z-index: 10; }
+        .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .skip { position: absolute; left: -999rem; top: 0; z-index: 30; padding: 0.75rem 1rem; background: var(--card); color: var(--ink); }
+        .skip:focus { left: 0.5rem; top: 0.5rem; }
 
-        .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+        /* Type */
+        h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+        h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+        h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+        .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; }
+        .small { font-size: 0.875rem; line-height: 1.5; }
+        .muted { color: var(--muted); }
 
-        .site-header { border-bottom: 1px solid var(--rule); font-family: var(--display); }
-        .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem; }
-        .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.5rem; color: var(--ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+        /* Navigation */
+        .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+        .nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; }
+        .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.75rem; color: var(--ink); font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
         .brand img { width: 2rem; height: 2rem; border-radius: 22.5%; }
-        .site-nav { display: flex; gap: 1.25rem; }
-        .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: 0.9375rem; text-decoration: none; }
-        .site-nav a:hover { color: var(--ink); }
-
-        h1, h2, h3 { font-family: var(--display); line-height: 1.2; }
-
-        /* Hero: the pitch on one side, one real entry in seven scripts on the other. */
-        .hero { display: grid; gap: 2.5rem; padding-top: 3rem; padding-bottom: 4rem; }
-        .hero h1 { margin: 0; max-width: 14em; font-size: clamp(2.25rem, 6.2vw, 3.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.04; }
-        .lede { margin: 1.5rem 0 0; max-width: 34rem; font-size: 1.1875rem; line-height: 1.55; }
-        .cta { display: inline-flex; align-items: center; min-height: 3.25rem; margin-top: 2rem; padding: 0 1.5rem; background: var(--link); color: var(--paper); border-radius: 0.75rem; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
-        .cta:hover { filter: brightness(1.1); }
-        .fine { margin: 1rem 0 0; max-width: 30rem; color: var(--muted); font-family: var(--display); font-size: 0.875rem; line-height: 1.5; }
-
-        .entry { padding: 1.75rem 1.5rem 0.75rem; background: var(--panel); color: var(--panel-ink); border-radius: 1.25rem; font-family: var(--display); }
-        .entry-word { margin: 0; font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
-        .entry-note { margin: 0.6rem 0 1.25rem; color: var(--panel-muted); font-size: 0.9375rem; line-height: 1.45; }
-        .entry details { border-top: 1px solid var(--panel-rule); }
-        .entry summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 1rem; align-items: center; column-gap: 1rem; min-height: 3.75rem; padding: 0.25rem 0; cursor: pointer; list-style: none; }
-        .entry summary::-webkit-details-marker { display: none; }
-        .entry summary::after { content: ""; justify-self: center; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--panel-muted); border-bottom: 2px solid var(--panel-muted); transform: rotate(45deg) translate(-15%, -15%); transition: transform 0.15s ease; }
-        .entry details[open] summary::after { border-color: var(--ember); transform: rotate(-135deg) translate(-15%, -15%); }
-        .entry summary:focus-visible { outline-color: var(--ember); }
-        .entry .lang { font-size: 0.9375rem; line-height: 1.3; }
-        .entry .lang small { display: block; color: var(--panel-muted); font-size: 0.8125rem; }
-        .entry .term { font-family: system-ui, sans-serif; font-size: 1.5rem; line-height: 1.9; }
-        .entry details[open] .lang { color: var(--ember); }
-        .entry details[open] .lang small { color: var(--panel-muted); }
-        .entry .example { padding: 0 0 1.25rem; }
-        .entry .example p { margin: 0; }
-        .entry .example .native { font-family: system-ui, sans-serif; font-size: 1.125rem; line-height: 1.9; }
-        .entry .example .english { margin-top: 0.4rem; color: var(--panel-muted); font-family: var(--text); font-size: 1rem; line-height: 1.5; }
-
-        @media (min-width: 60rem) {
-            .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); column-gap: 4rem; align-items: start; padding-top: 4.5rem; padding-bottom: 5.5rem; }
-            .hero-copy { padding-top: 1.5rem; }
+        .nav-links { display: flex; gap: 0; order: 3; width: 100%; margin: 0 -0.6rem; padding-bottom: 0.35rem; overflow-x: auto; }
+        .nav-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.6rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+        .nav-links a[aria-current] { box-shadow: inset 0 -2px 0 var(--blue); }
+        .pill { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; background: var(--blue-fill); color: #fff; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+        .pill:hover { background: var(--blue-fill-hover); }
+        @media (min-width: 48rem) {
+            .nav-links { order: 0; width: auto; margin: 0 0 0 auto; padding-bottom: 0; overflow: visible; }
+            .nav-links a { min-height: 3.75rem; padding: 0 0.85rem; font-size: 0.9375rem; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .entry summary::after { transition: none; }
+        /* Screenshots: bare captures, device-shaped corners, no drawn phone. */
+        .shot { position: relative; }
+        .shot img { width: 100%; border-radius: 12% / 5.52%; border: 1px solid var(--night-line); background: var(--night); box-shadow: 0 1.5rem 3rem rgba(1, 13, 25, 0.35); }
+
+        /* The app Store badge is Apple's artwork: fixed size, clear space, no effects. */
+        .badge { display: inline-block; padding: 0.75rem 0; line-height: 0; border-radius: 0.5rem; }
+        .badge img { height: 3.25rem; width: auto; }
+
+        /* Hero */
+        .hero { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); }
+        .hero::after { content: ""; position: absolute; right: -20%; bottom: -55%; width: 90%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(240, 138, 62, 0.34), rgba(52, 46, 120, 0.3) 55%, transparent); pointer-events: none; }
+        .hero .wrap { position: relative; z-index: 1; display: grid; gap: 3rem; padding-top: clamp(3rem, 8vw, 5.5rem); padding-bottom: clamp(3rem, 8vw, 5.5rem); }
+        .hero .lede { margin-top: 1.5rem; max-width: 34rem; color: var(--on-night-muted); }
+        .hero .badge { margin-top: 1.5rem; }
+        .hero-facts { margin-top: 0.75rem; max-width: 30rem; color: var(--on-night-muted); font-size: 0.9375rem; line-height: 1.5; }
+        .hero-facts strong { color: var(--on-night); font-weight: 600; }
+        .hero-shots { display: flex; justify-content: center; align-items: flex-start; padding-bottom: 4%; }
+        .hero-shots .shot { flex: 0 0 36%; margin-top: 9%; }
+        .hero-shots .shot:nth-child(2) { z-index: 1; margin: 0 -4%; }
+        @media (min-width: 62rem) {
+            .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 3rem; align-items: center; }
         }
 
-        /* Sections: heading in the left column, text in the right. */
-        .band { border-top: 1px solid var(--rule); padding: 3rem 0; scroll-margin-top: 1rem; }
-        .band h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-        .prose { max-width: 40rem; }
-        .prose p { margin: 0 0 1rem; }
-        .prose > :last-child { margin-bottom: 0; }
+        /* Sections */
+        .section { padding: var(--gap) 0; }
+        .section.band { background: var(--band); }
+        .section-head { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+        .section-head p { margin-top: 1rem; color: var(--muted); }
 
-        @media (min-width: 60rem) {
-            .band { padding: 4rem 0; }
-            .split { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
-            .band h2 { margin-bottom: 0; }
+        /* Seven scripts: the one loud element. */
+        .scripts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        .scripts li { display: flex; }
+        .scripts a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 9.5rem; padding: 1.1rem 1.1rem 1rem; background: var(--tile); color: var(--on-night); border-radius: var(--r-m); text-decoration: none; }
+        .scripts a:hover { background: var(--tile-hover); }
+        .scripts a:hover .script-name { text-decoration: underline; text-underline-offset: 0.2em; }
+        .scripts .script-word { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 600; line-height: 1.5; color: #fff; text-align: left; }
+        .scripts .script-word[lang="ur"] { font-size: clamp(1.5rem, 4.4vw, 2.2rem); line-height: 1.9; }
+        .script-name { display: block; font-weight: 600; }
+        .script-meta { display: block; color: var(--on-night-muted); font-size: 0.875rem; }
+        .scripts li:last-child a { background: var(--blue-fill); }
+        .scripts li:last-child a:hover { background: var(--blue-fill-hover); }
+        .scripts li:last-child .script-meta { color: #fff; }
+        @media (min-width: 40rem) { .scripts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+        /* Feature rows */
+        .rows { display: grid; gap: var(--gap); }
+        .row { display: grid; gap: 2rem; align-items: center; }
+        .row-text { max-width: 34rem; }
+        .row-text h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); letter-spacing: -0.02em; }
+        .row-text p { margin-top: 1rem; color: var(--muted); }
+        .row-text .more { margin-top: 1.25rem; font-weight: 600; }
+        .stage { display: flex; justify-content: center; align-items: flex-start; gap: 5%; padding: clamp(1.5rem, 5vw, 3rem); background: var(--night); border-radius: var(--r-l); }
+        .stage .shot { width: min(62%, 17rem); }
+        .stage.pair .shot { width: 46%; max-width: 17rem; }
+        .stage .shot img { box-shadow: none; }
+        .ticks { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+        .ticks li { position: relative; padding-left: 1.6rem; }
+        .ticks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
+        .ticks b { font-weight: 600; }
+        .tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); font-size: 0.75rem; font-weight: 600; vertical-align: 0.1em; }
+        @media (min-width: 56rem) {
+            .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5rem); }
+            .row:nth-child(even) .stage { order: 2; }
         }
 
-        .categories { margin: 0 0 1rem; padding: 0; list-style: none; columns: 2; column-gap: 2rem; font-family: var(--display); font-size: 1rem; }
-        .categories li { padding: 0.3rem 0; break-inside: avoid; }
-        @media (min-width: 40rem) { .categories { columns: 3; } }
+        /* Card grid */
+        .cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+        .cards a { display: block; height: 100%; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); color: inherit; text-decoration: none; }
+        .cards a:hover { border-color: var(--blue); }
+        .cards h3 { font-size: 1.0625rem; }
+        .cards p { margin-top: 0.35rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
-        .modes { margin: 0 0 1.5rem; }
-        .modes div { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
-        .modes div:last-child { border-bottom: 1px solid var(--rule); }
-        .modes dt { font-family: var(--display); font-weight: 600; }
-        .modes dt small { margin-left: 0.5rem; color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
-        .modes dd { margin: 0.15rem 0 0; }
-
-        .plans { width: 100%; margin: 0.5rem 0 1rem; border-collapse: collapse; font-family: var(--display); font-size: 0.9375rem; line-height: 1.4; }
-        .plans caption, .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-        .plans th, .plans td { padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-        .plans thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
-        .plans tbody th { width: 38%; font-weight: 500; }
-        .plans td { width: 31%; }
+        /* Tables */
+        .table-scroll { overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+        th, td { padding: 0.75rem 0.9rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        thead th { border-bottom: 2px solid var(--ink); font-weight: 600; white-space: nowrap; }
+        tbody th { font-weight: 600; }
+        table.wide { font-size: 0.875rem; }
+        table.wide thead th { white-space: normal; vertical-align: bottom; }
+        table.wide th, table.wide td { padding-right: 0.5rem; }
+        td.num, th.num { text-align: right; padding-right: 0; padding-left: 0.9rem; }
+        td.num + td:not(.num), th.num + th:not(.num) { padding-left: 2rem; }
+        .plans tbody th { width: 34%; }
+        .plans td { width: 33%; }
         .plans .no { color: var(--muted); }
+        .plans thead th:last-child { color: var(--blue-text); }
 
-        .site-footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-family: var(--display); font-size: 0.875rem; line-height: 1.5; }
-        .site-footer p { margin: 0 0 0.5rem; max-width: 40rem; }
-        .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 0.75rem; }
-        .site-footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+        /* Statements and limits */
+        .points { display: grid; gap: 1.5rem; }
+        .points h3 { font-size: 1.0625rem; }
+        .points p { margin-top: 0.35rem; color: var(--muted); }
+        @media (min-width: 48rem) { .points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+        .split { display: grid; gap: 2rem; }
+        @media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(2.5rem, 6vw, 5rem); } }
+
+        /* Closing call to action */
+        .cta { background: var(--night); color: var(--on-night); text-align: center; }
+        .cta img.app-icon { width: 5.5rem; height: 5.5rem; margin: 0 auto 1.5rem; border-radius: 22.5%; }
+        .cta p { max-width: 32rem; margin: 1rem auto 0; color: var(--on-night-muted); }
+        .cta .badge { margin-top: 1.25rem; }
+
+        /* Inner page header */
+        .page-head { background: var(--night); color: var(--on-night); }
+        .page-head .wrap { padding-top: clamp(2.5rem, 7vw, 4.5rem); padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+        .page-head h1 { font-size: clamp(2.4rem, 5.5vw, 3.75rem); max-width: 18em; }
+        .page-head .lede { margin-top: 1.25rem; max-width: 38rem; color: var(--on-night-muted); }
+
+        /* Long pages: contents on the side, sections on the right. */
+        .doc-layout { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: var(--gap); }
+        .toc { font-size: 0.9375rem; }
+        .toc a { display: block; padding: 0.4rem 0; color: var(--muted); line-height: 1.35; text-decoration: none; }
+        .toc a:hover { color: var(--ink); text-decoration: underline; }
+        .toc-title { margin-bottom: 0.5rem; font-weight: 600; }
+        .toc-side { display: none; }
+        .toc-inline { margin-bottom: 2rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+        .toc-inline summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: 0 1rem; font-weight: 600; cursor: pointer; list-style: none; }
+        .toc-inline summary::-webkit-details-marker { display: none; }
+        .toc-inline summary::after { content: ""; width: 0.5rem; height: 0.5rem; margin-right: 0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-25%); }
+        .toc-inline[open] summary::after { transform: rotate(-135deg) translateY(-25%); }
+        .toc-inline ol { padding: 0 1rem 0.75rem; }
+        .toc-inline a { padding: 0.65rem 0; }
+        @media (min-width: 62rem) {
+            .doc-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+            .toc-side { display: block; position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
+            .toc-inline { display: none; }
+        }
+
+        /* Prose used by Features, Languages, Pro, Support and the legal pages */
+        .doc { min-width: 0; }
+        .doc > section { padding-bottom: clamp(2.5rem, 6vw, 4rem); margin-bottom: clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid var(--line); }
+        .doc > section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+        .doc h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+        .doc h3 { margin-top: 2rem; }
+        .doc h2 + h3 { margin-top: 1.25rem; }
+        .doc p, .doc ul.list, .doc ol.list, .doc dl, .doc .table-scroll, .doc details.more { margin-top: 1rem; }
+        .doc p, .doc ul.list, .doc ol.list, .doc dl { max-width: var(--prose); }
+        .doc ul.list { padding-left: 1.25rem; list-style: disc; }
+        .doc ul.list li { margin: 0.35rem 0; padding-left: 0.2rem; }
+        .doc ul.list li::marker { color: var(--muted); }
+        .doc dt { margin-top: 1rem; font-weight: 600; }
+        .doc dd { margin: 0.15rem 0 0; color: var(--muted); }
+        .with-shot { display: grid; gap: 2rem; align-items: start; }
+        .with-shot + .with-shot { margin-top: 2.5rem; }
+        @media (min-width: 52rem) {
+            .with-shot { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; }
+            .with-shot .stage { padding: 1.25rem; border-radius: var(--r-m); }
+            .with-shot .stage .shot { width: 100%; }
+            /* Two screenshots need the full width, so they sit under the text. */
+            .with-shot .stage.pair { grid-column: 1 / -1; padding: 2rem; }
+            .with-shot > div:has(+ .stage.pair) { grid-column: 1 / -1; }
+            .with-shot .stage.pair .shot { width: 15rem; }
+        }
+        details.more { border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+        details.more summary { display: flex; align-items: center; min-height: 3rem; padding: 0 1rem; font-weight: 600; cursor: pointer; }
+        details.more > .table-scroll, details.more > p { margin: 0; padding: 0 1rem 1rem; }
+        .note { margin-top: 1.25rem; padding: 1rem 1.25rem; max-width: var(--prose); background: var(--blue-soft); border-radius: var(--r-s); font-size: 0.9375rem; }
+
+        /* Languages page */
+        .lang-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+        .lang-native { color: var(--muted); font-size: 1.5rem; font-weight: 500; }
+        .samples { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+        .sample { padding: 1.1rem 1.25rem; background: var(--night); color: var(--on-night); border-radius: var(--r-m); }
+        .sample .term { font-size: 1.6rem; font-weight: 600; line-height: 1.6; color: #fff; }
+        .sample .meaning { color: #8cc4ff; font-weight: 600; }
+        .sample .ex { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.8; }
+        .sample .ex-en { margin-top: 0.25rem; color: var(--on-night-muted); font-size: 0.9375rem; }
+        .sample p { max-width: none; margin-top: 0; }
+        [lang="ur"] { line-height: 2.1; }
+
+        /* Support */
+        .contact { margin-top: 1.25rem; display: grid; gap: 0.5rem; padding: 1.5rem; background: var(--band); border-radius: var(--r-m); max-width: var(--prose); }
+        .contact a { font-size: 1.25rem; font-weight: 600; }
+        .faq h3 { margin-top: 2.25rem; }
+        .faq h3:first-of-type { margin-top: 1.25rem; }
+
+        /* Legal */
+        .legal .doc section { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; scroll-margin-top: 5.5rem; }
+        .legal .doc h2 { margin-top: 3rem; font-size: 1.5rem; }
+        .legal .doc h3 { margin-top: 2rem; font-size: 1.125rem; }
+        .legal .doc ul { max-width: var(--prose); margin-top: 1rem; padding-left: 1.25rem; list-style: disc; }
+        .legal .doc li { margin: 0.35rem 0; padding-left: 0.2rem; }
+        .legal .doc li::marker { color: var(--muted); }
+        #in-short { max-width: 44rem; padding: 1.5rem 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--r-s); }
+        .legal .doc #in-short h2 { margin-top: 0; font-size: 1.25rem; }
+        #in-short p:last-child { color: var(--muted); font-size: 0.9375rem; }
+        @media (min-width: 62rem) { .legal .doc > section:nth-of-type(2) h2 { margin-top: 2.5rem; } }
+
+        /* Footer */
+        .footer { border-top: 1px solid var(--line); background: var(--band); color: var(--muted); font-size: 0.9375rem; }
+        .footer .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+        .footer-cols { display: grid; gap: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .footer-brand { grid-column: 1 / -1; max-width: 22rem; }
+        .footer-brand .brand { min-height: 0; margin-bottom: 0.75rem; }
+        .footer h2 { margin-bottom: 0.5rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
+        .footer li a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--muted); text-decoration: none; }
+        .footer li a:hover { color: var(--ink); text-decoration: underline; }
+        .footer-legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.55; }
+        .footer-legal p { max-width: 52rem; margin-top: 0.5rem; }
+        @media (min-width: 48rem) {
+            .footer-cols { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+            .footer-brand { grid-column: auto; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .pill, .cards a, .scripts a { transition: background-color 0.15s ease, border-color 0.15s ease; }
+        }
+
+        @media print {
+            :root { --page: #fff; --band: #fff; --card: #fff; --ink: #000; --muted: #333; --line: #999; --blue-text: #000; }
+            .nav, .toc, .skip, .footer-cols, .cta { display: none; }
+            .page-head { background: #fff; color: #000; }
+            .page-head .lede { color: #333; }
+            .doc-layout { display: block; }
+            body { font-size: 11pt; }
+        }
     </style>
 </head>
 <body>
-    <a class="skip" href="#content">Skip to the text</a>
+    <a class="skip" href="#content">Skip to the content</a>
 
-    <header class="site-header">
+    <header class="nav">
         <div class="wrap">
-            <a class="brand" href="./" aria-current="page"><img src="icon-192.png" alt="" width="32" height="32">NAATI Vocab</a>
-            <nav class="site-nav" aria-label="Site">
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="#support">Support</a>
+            <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">NAATI Vocab</a>
+            <nav class="nav-links" aria-label="Site">
+                <a href="features.html">Features</a>
+                <a href="languages.html">Languages</a>
+                <a href="pro.html">Free and Pro</a>
+                <a href="support.html">Support</a>
             </nav>
+            <a class="pill" href="https://apps.apple.com/app/id6745554972">Get the app</a>
         </div>
     </header>
 
     <main id="content">
-        <div class="hero wrap">
-            <div class="hero-copy">
-                <h1>Vocabulary for NAATI CCL study, in seven languages.</h1>
-                <p class="lede">NAATI Vocab is an iPhone app with 4,250 community vocabulary entries in Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic and Spanish. Every entry pairs a term with its English meaning and an example sentence in both languages.</p>
-                <a class="cta" href="https://apps.apple.com/app/id6745554972">View NAATI Vocab on the App Store</a>
-                <p class="fine">This page describes version 2.0. For iPhone with iOS 16 or later. Free to download, with one optional purchase.</p>
+        <div class="hero">
+            <div class="wrap">
+                <div>
+                    <h1>Vocabulary for the NAATI CCL test, in seven languages.</h1>
+                    <p class="lede">Learn the words that come up in health, legal, government and everyday settings. 4,250 entries, each with its English meaning and an example sentence in both languages.</p>
+                    <a class="badge" href="https://apps.apple.com/app/id6745554972"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
+                    <p class="hero-facts"><strong>For iPhone. Free to download.</strong> One optional purchase unlocks everything, with no subscription. This site describes version 2.0.</p>
+                </div>
+                <div class="hero-shots">
+                    <figure class="shot"><img src="assets/word-hindi.webp" width="660" height="1434" alt="The word screen on the Hindi track: the term for interpreter, its English meaning and an example sentence in Hindi and English."></figure>
+                    <figure class="shot"><img src="assets/quiz-spanish.webp" width="660" height="1434" alt="Quiz mode on the Spanish track: the term cuotas escolares with its example sentence and four English meanings to choose from."></figure>
+                    <figure class="shot"><img src="assets/categories-mandarin.webp" width="660" height="1434" alt="The Categories tab on the Mandarin track: cards for Legal, Medical, Business, Government, Education and Daily Life, each named in English and Chinese."></figure>
+                </div>
             </div>
-
-            <section class="entry" aria-labelledby="entry-word">
-                <h2 class="entry-word" id="entry-word">interpreter</h2>
-                <p class="entry-note">One entry, as each of the seven language packs has it. Choose a language to read its example sentence.</p>
-                <details name="entry" open>
-                    <summary>
-                        <span class="lang">Urdu</span>
-                        <span class="term" lang="ur" dir="rtl">ترجمان</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="ur" dir="rtl">اگر آپ کو انگریزی سمجھنے میں دشواری ہو تو ہم آپ کو ترجمان فراہم کر سکتے ہیں۔</p>
-                        <p class="english">If you have difficulty understanding English, we can arrange an interpreter for you.</p>
-                    </div>
-                </details>
-                <details name="entry">
-                    <summary>
-                        <span class="lang">Hindi</span>
-                        <span class="term" lang="hi" dir="ltr">दुभाषिया</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="hi" dir="ltr">अस्पताल आपके लिए मुफ़्त दुभाषिया बुला सकता है।</p>
-                        <p class="english">The hospital can arrange a free interpreter for you.</p>
-                    </div>
-                </details>
-                <details name="entry">
-                    <summary>
-                        <span class="lang">Punjabi</span>
-                        <span class="term" lang="pa" dir="ltr">ਦੁਭਾਸ਼ੀਆ</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="pa" dir="ltr">ਹਸਪਤਾਲ ਵਿੱਚ ਮੈਨੂੰ ਪੰਜਾਬੀ ਦੁਭਾਸ਼ੀਆ ਚਾਹੀਦਾ ਹੈ।</p>
-                        <p class="english">I need a Punjabi interpreter at the hospital.</p>
-                    </div>
-                </details>
-                <details name="entry">
-                    <summary>
-                        <span class="lang">Mandarin<small>Simplified Chinese</small></span>
-                        <span class="term" lang="zh-Hans" dir="ltr">口译员</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="zh-Hans" dir="ltr">我需要一位普通话口译员。</p>
-                        <p class="english">I need a Mandarin interpreter.</p>
-                    </div>
-                </details>
-                <details name="entry">
-                    <summary>
-                        <span class="lang">Cantonese<small>Traditional Chinese</small></span>
-                        <span class="term" lang="zh-Hant-HK" dir="ltr">傳譯員</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="zh-Hant-HK" dir="ltr">你去法庭嗰日,政府會安排一個傳譯員幫你。</p>
-                        <p class="english">The government will arrange an interpreter to help you on the day you go to court.</p>
-                    </div>
-                </details>
-                <details name="entry">
-                    <summary>
-                        <span class="lang">Arabic<small>Modern Standard</small></span>
-                        <span class="term" lang="ar" dir="rtl">مترجم فوري</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="ar" dir="rtl">سنوفّر لك مترجماً فورياً معتمداً خلال المقابلة حتى تفهم كل سؤال بوضوح.</p>
-                        <p class="english">We will provide you with a certified interpreter during the interview so you understand every question clearly.</p>
-                    </div>
-                </details>
-                <details name="entry">
-                    <summary>
-                        <span class="lang">Spanish</span>
-                        <span class="term" lang="es" dir="ltr">intérprete</span>
-                    </summary>
-                    <div class="example">
-                        <p class="native" lang="es" dir="ltr">En su cita en Centrelink puede pedir un intérprete de español sin coste alguno.</p>
-                        <p class="english">At your Centrelink appointment you can request a Spanish interpreter at no cost.</p>
-                    </div>
-                </details>
-            </section>
         </div>
 
-        <section class="band" id="library">
-            <div class="wrap split">
-                <h2>What is in the library</h2>
-                <div class="prose">
-                    <p>There are 4,250 entries, about 600 in each language: Urdu, Hindi, Punjabi, Mandarin (Simplified Chinese), Cantonese (Traditional Chinese), Arabic (Modern Standard) and Spanish.</p>
-                    <p>Each language is its own track. You choose one when you first open the app and can switch at any time. Word progress is kept separately for each language.</p>
-                    <p>Entries are sorted into nine categories:</p>
-                    <ul class="categories">
-                        <li>Legal</li>
-                        <li>Medical</li>
-                        <li>Business</li>
-                        <li>Government</li>
-                        <li>Education</li>
-                        <li>Daily Life</li>
-                        <li>Immigration</li>
-                        <li>Social Services</li>
-                        <li>General</li>
-                    </ul>
-                    <p>The vocabulary comes with the app, so you can read and practise without a connection.</p>
+        <section class="section" aria-labelledby="h-languages">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="h-languages">Seven languages, each paired with English</h2>
+                    <p>Choose one when you first open the app and switch whenever you like. Each language keeps its own word progress.</p>
+                </div>
+                <ul class="scripts">
+                    <li><a href="languages.html#urdu"><span class="script-word" lang="ur" dir="rtl">سلام</span><span><span class="script-name">Urdu</span><span class="script-meta">625 entries</span></span></a></li>
+                    <li><a href="languages.html#hindi"><span class="script-word" lang="hi" dir="ltr">नमस्ते</span><span><span class="script-name">Hindi</span><span class="script-meta">605 entries</span></span></a></li>
+                    <li><a href="languages.html#punjabi"><span class="script-word" lang="pa" dir="ltr">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</span><span><span class="script-name">Punjabi</span><span class="script-meta">602 entries</span></span></a></li>
+                    <li><a href="languages.html#mandarin"><span class="script-word" lang="zh-Hans" dir="ltr">你好</span><span><span class="script-name">Mandarin</span><span class="script-meta">601 entries</span></span></a></li>
+                    <li><a href="languages.html#cantonese"><span class="script-word" lang="zh-Hant-HK" dir="ltr">你好</span><span><span class="script-name">Cantonese</span><span class="script-meta">603 entries</span></span></a></li>
+                    <li><a href="languages.html#arabic"><span class="script-word" lang="ar" dir="rtl">السلام</span><span><span class="script-name">Arabic</span><span class="script-meta">607 entries</span></span></a></li>
+                    <li><a href="languages.html#spanish"><span class="script-word" lang="es" dir="ltr">Hola</span><span><span class="script-name">Spanish</span><span class="script-meta">607 entries</span></span></a></li>
+                    <li><a href="languages.html"><span class="script-word">7</span><span><span class="script-name">Compare all seven</span><span class="script-meta">4,250 entries in all</span></span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section band" aria-labelledby="h-how">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="h-how">Built around how vocabulary sticks</h2>
+                    <p>Read the word in a real sentence, test yourself, and come back to it just before you would forget.</p>
+                </div>
+                <div class="rows">
+                    <div class="row">
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/word-arabic.webp" width="660" height="1434" alt="The word screen on the Arabic track: the Arabic term for interpreter, its English meaning, and an example sentence set right to left." loading="lazy" decoding="async"></figure>
+                        </div>
+                        <div class="row-text">
+                            <h3>Every word comes with a sentence</h3>
+                            <p>Each entry gives you the term, its English meaning, an example sentence in the language and the same sentence in English. Search looks through all four, so you can find a word by any part you remember.</p>
+                            <p>Entries are sorted into nine categories: Legal, Medical, Business, Government, Education, Daily Life, Immigration, Social Services and General.</p>
+                            <p class="more"><a href="features.html#vocabulary">How the library works</a></p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/quiz-answered.webp" width="660" height="1434" alt="Quiz mode after a correct answer: the chosen meaning, school fees, is marked in green and a Next Question button appears." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/speed-round.webp" width="660" height="1434" alt="Speed mode in progress on the Mandarin track: 49 seconds left, a score of 60 and four meanings to choose from." loading="lazy" decoding="async"></figure>
+                        </div>
+                        <div class="row-text">
+                            <h3>Four ways to practise, and a drill every day</h3>
+                            <ul class="ticks">
+                                <li><b>Classic</b> flashcards. Tap to flip, step through at your own pace.</li>
+                                <li><b>Quiz</b>. See the term, choose its English meaning. Rounds of ten.</li>
+                                <li><b>Reverse</b> <span class="tag">Pro</span>. See the meaning, choose the term.</li>
+                                <li><b>Speed</b> <span class="tag">Pro</span>. Sixty seconds, as many as you can answer.</li>
+                                <li><b>Daily Drill</b>. Five words a day, with a different category in focus each day.</li>
+                            </ul>
+                            <p class="more"><a href="features.html#practice">The rules of each mode</a></p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/vocabulary-list.webp" width="660" height="1434" alt="The Vocabulary tab on the Mandarin track: a search box, status filters with counts, and words listed by English meaning, each with a status dot." loading="lazy" decoding="async"></figure>
+                        </div>
+                        <div class="row-text">
+                            <h3>Reviews that follow your answers</h3>
+                            <p>Every correct answer in a row moves a word one step up, and its next review moves further out: 1, 3, 7, 14, then 30 days. Five in a row and the word is mastered. One wrong answer brings it straight back.</p>
+                            <p>The Review filter lists what is due today. Words you keep missing collect in a Weak Words list that you can drill on its own.</p>
+                            <p class="more"><a href="features.html#mastery">How mastery is worked out</a></p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/dashboard-exam.webp" width="660" height="1434" alt="The Home tab with an exam date set: a card reads 42 days to CCL, above the level, Today&#x27;s Drill and Daily Quests cards." loading="lazy" decoding="async"></figure>
+                        </div>
+                        <div class="row-text">
+                            <h3>Count down to your exam date</h3>
+                            <p>Set the date of your test and the Home tab counts the days. If you allow notifications, the app reminds you 30, 14, 7 and 1 day before, and on the morning itself.</p>
+                            <p>A daily reminder at a time you choose, and 41 short study tips, help you keep the habit in between.</p>
+                            <p class="more"><a href="features.html#exam">Exam planning and reminders</a></p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/dashboard-full.webp" width="660" height="1434" alt="The Home tab in the full experience on the Spanish track, with the day streak and level, Today&#x27;s Drill, Daily Quests and Daily Goal cards." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/focus-dashboard.webp" width="660" height="1434" alt="The Home tab in Focus Mode: only the exam date, Today&#x27;s Drill, Words to Review and Practice History." loading="lazy" decoding="async"></figure>
+                        </div>
+                        <div class="row-text">
+                            <h3>As much motivation as you want</h3>
+                            <p>The full experience adds XP, 15 ranks from Beginner to Legend, a daily goal with a streak, 27 achievements and three daily quests.</p>
+                            <p>Prefer quiet? Focus Mode hides all of it and switches off the celebrations. Your progress is still counted in the background, so you can turn it back on later.</p>
+                            <p class="more"><a href="features.html#progress">Progress, goals and Focus Mode</a></p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="band" id="practice">
-            <div class="wrap split">
-                <h2>How you practise</h2>
-                <div class="prose">
-                    <dl class="modes">
-                        <div>
-                            <dt>Classic flashcards</dt>
-                            <dd>Tap a card to flip it between the term and its meaning. Step through with Previous and Next.</dd>
-                        </div>
-                        <div>
-                            <dt>Quiz</dt>
-                            <dd>See the term, choose its English meaning. Rounds of ten.</dd>
-                        </div>
-                        <div>
-                            <dt>Reverse Quiz <small>Pro</small></dt>
-                            <dd>See the English meaning, choose the term. Rounds of ten.</dd>
-                        </div>
-                        <div>
-                            <dt>Speed Round <small>Pro</small></dt>
-                            <dd>Sixty seconds, as many answers as you can give.</dd>
-                        </div>
-                        <div>
-                            <dt>Daily Drill</dt>
-                            <dd>Five words chosen for you each day.</dd>
-                        </div>
-                    </dl>
-                    <p>Each word has a mastery level that rises with consecutive correct answers. Reviews come due after 1, 3, 7, 14 and 30 days, and a wrong answer makes the word due again straight away.</p>
-                    <p>You can set your exam date to see a countdown and get optional reminders. XP, ranks, streaks, achievements and daily quests are there if you want them, and Focus Mode hides them if you do not.</p>
+        <section class="section" aria-labelledby="h-more">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="h-more">Also in the app</h2>
                 </div>
+                <ul class="cards">
+                    <li><a href="features.html#vocabulary"><h3>Search and filters</h3><p>Search terms, meanings and example sentences. Filter by category or by New, Learning, Mastered and Review.</p></a></li>
+                    <li><a href="features.html#categories"><h3>Nine categories</h3><p>See how much of each category you have mastered and start practice from any of them.</p></a></li>
+                    <li><a href="features.html#weak"><h3>Weak Words</h3><p>The words you have missed at least twice, worst first, ready to drill.</p></a></li>
+                    <li><a href="features.html#history"><h3>Practice History</h3><p>Your XP for each of the last 30 days, with your best day and weekly total.</p></a></li>
+                    <li><a href="features.html#tips"><h3>Study tips</h3><p>41 short tips on recall, context and similar words, with one picked out each day.</p></a></li>
+                    <li><a href="features.html#appearance"><h3>Your colours</h3><p>Light, dark or system theme, seven accent colours and adjustable flashcard text size.</p></a></li>
+                    <li><a href="features.html#sync"><h3>iCloud sync</h3><p>Optional. Carries your progress between your own devices through your iCloud account.</p></a></li>
+                    <li><a href="support.html#offline"><h3>Study offline</h3><p>The whole library is on your iPhone. Reading and practice need no connection; buying Pro and iCloud sync do.</p></a></li>
+                </ul>
             </div>
         </section>
 
-        <section class="band" id="pro">
+        <section class="section band" aria-labelledby="h-pro">
             <div class="wrap split">
-                <h2>Free and Pro</h2>
-                <div class="prose">
-                    <p>The app is free to download. NAATIVocab Pro is a single purchase that unlocks the rest. There is no subscription, and the price is shown in the app in your local currency before you buy.</p>
+                <div>
+                    <h2 id="h-pro">Free to start. One purchase for the rest.</h2>
+                    <p class="lede muted" style="margin-top:1rem">NAATIVocab Pro is a single purchase, not a subscription. The price is shown in the app in your own currency before you buy.</p>
+                    <p style="margin-top:1.25rem"><a href="pro.html"><strong>Everything about Free and Pro</strong></a></p>
+                </div>
+                <div class="table-scroll">
                     <table class="plans">
-                        <caption>What the free app and NAATIVocab Pro include</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col"><span class="vh">Feature</span></th>
-                                <th scope="col">Free</th>
-                                <th scope="col">NAATIVocab Pro</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Word lists</th>
-                                <td>A fixed sample of 15 words in every category, for each language</td>
-                                <td>All 4,250 entries</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Classic flashcards</th>
-                                <td>Included</td>
-                                <td>Included</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Quiz</th>
-                                <td>Included</td>
-                                <td>Included</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Daily Drill</th>
-                                <td>Included, drawn from the whole library</td>
-                                <td>Included</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Reverse Quiz</th>
-                                <td class="no">Not included</td>
-                                <td>Included</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Speed Round</th>
-                                <td class="no">Not included</td>
-                                <td>Included</td>
-                            </tr>
-                        </tbody>
+                    <thead><tr>
+                    <th scope="col"><span class="vh">Feature</span></th>
+                    <th scope="col">Free</th>
+                    <th scope="col">NAATIVocab Pro</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr><th scope="row">Words in the list, flashcards and Quiz</th><td>A fixed sample of 15 in every category: 135 per language</td><td>The full library: 4,250 entries</td></tr>
+                    <tr><th scope="row">All seven languages</th><td>Included</td><td>Included</td></tr>
+                    <tr><th scope="row">Classic flashcards</th><td>Included</td><td>Included</td></tr>
+                    <tr><th scope="row">Quiz</th><td>Included</td><td>Included</td></tr>
+                    <tr><th scope="row">Daily Drill</th><td>Included, from the whole library</td><td>Included</td></tr>
+                    <tr><th scope="row">Reverse</th><td><span class="no">Not included</span></td><td>Included</td></tr>
+                    <tr><th scope="row">Speed</th><td><span class="no">Not included</span></td><td>Included</td></tr>
+                    </tbody>
                     </table>
-                    <p>If you change phones or reinstall, open Settings in the app and choose Restore Purchase. It costs nothing.</p>
                 </div>
             </div>
         </section>
 
-        <section class="band" id="limits">
+        <section class="section" aria-labelledby="h-data">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="h-data">Your study stays with you</h2>
+                </div>
+                <div class="points">
+                    <div>
+                        <h3>No account</h3>
+                        <p>There is nothing to sign up for. Your settings and progress are stored on your iPhone.</p>
+                    </div>
+                    <div>
+                        <h3>No ads, no analytics</h3>
+                        <p>The app does not track you and does not send your study activity to its developer.</p>
+                    </div>
+                    <div>
+                        <h3>Sync only if you ask</h3>
+                        <p>iCloud sync is off until you turn it on. Then your progress goes to your own iCloud account, run by Apple.</p>
+                    </div>
+                </div>
+                <p style="margin-top:2rem">Read the <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+        </section>
+
+        <section class="section band" aria-labelledby="h-limits">
             <div class="wrap split">
-                <h2>What it does not do</h2>
-                <div class="prose">
-                    <p>NAATI Vocab teaches vocabulary. It does not run mock exams, simulate the CCL test, assess your interpreting, or predict your result. All practice is text on screen.</p>
-                    <p>It is an independent study tool. It is not affiliated with, endorsed by, or connected to NAATI.</p>
+                <h2 id="h-limits">What it does not do</h2>
+                <div>
+                    <p class="lede">NAATI Vocab teaches vocabulary. It does not run mock exams, simulate the CCL test, assess your interpreting or predict your result.</p>
+                    <p class="muted" style="margin-top:1rem">All practice is text on screen and multiple choice. There is no spoken audio and no romanisation such as pinyin. It is an independent study tool, not affiliated with or endorsed by NAATI.</p>
+                    <p style="margin-top:1rem"><a href="support.html">More questions answered</a></p>
                 </div>
             </div>
         </section>
 
-        <section class="band" id="data">
-            <div class="wrap split">
-                <h2>Your data</h2>
-                <div class="prose">
-                    <p>The app has no account to create, no advertising and no analytics. Your progress stays on your iPhone unless you turn on iCloud sync, which stores it in your own iCloud account. Purchases go through Apple.</p>
-                    <p>Read the <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html">Terms of Use</a>.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="band" id="support">
-            <div class="wrap split">
-                <h2>Support</h2>
-                <div class="prose">
-                    <p>Email <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>. It helps to say which iPhone and iOS version you use, and which language track you study.</p>
-                    <p>If you bought Pro and it is not unlocked, open Settings in the app and choose Restore Purchase. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
-                </div>
+        <section class="section cta" aria-labelledby="h-get">
+            <div class="wrap">
+                <img class="app-icon" src="assets/icon-180.png" alt="" width="88" height="88" loading="lazy">
+                <h2 id="h-get">Start with the free words</h2>
+                <p>135 words in each language, Classic flashcards, Quiz and the Daily Drill cost nothing.</p>
+                <a class="badge" href="https://apps.apple.com/app/id6745554972"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="footer">
         <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms of Use</a>
-                <a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a>
-            </nav>
-            <p>© 2026 AAG Studios, Victoria, Australia.</p>
-            <p>NAATI Vocab is an independent study tool. It is not affiliated with, endorsed by, or connected to NAATI (the National Accreditation Authority for Translators and Interpreters).</p>
+            <div class="footer-cols">
+                <div class="footer-brand">
+                    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">NAATI Vocab</a>
+                    <p>Community vocabulary in seven languages, each paired with English. For iPhone.</p>
+                </div>
+                <nav aria-labelledby="foot-app">
+                    <h2 id="foot-app">The app</h2>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="languages.html">Languages</a></li>
+                        <li><a href="pro.html">Free and Pro</a></li>
+                        <li><a href="https://apps.apple.com/app/id6745554972">View on the App Store</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="foot-help">
+                    <h2 id="foot-help">Help</h2>
+                    <ul>
+                        <li><a href="support.html">Support and questions</a></li>
+                        <li><a href="support.html#restore">Restore a purchase</a></li>
+                        <li><a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="foot-legal">
+                    <h2 id="foot-legal">Legal</h2>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-legal">
+                <p>© 2026 AAG Studios, Victoria, Australia.</p>
+                <p>NAATI Vocab is an independent study tool. It is not affiliated with, endorsed by, or connected to NAATI (the National Accreditation Authority for Translators and Interpreters).</p>
+                <p>Apple, the Apple logo, iPhone and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+            </div>
         </div>
     </footer>
 </body>

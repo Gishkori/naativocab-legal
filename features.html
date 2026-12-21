@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Features - NAATI Vocab</title>
+    <meta name="description" content="Every feature of NAATI Vocab for iPhone, tab by tab: the vocabulary library, four practice modes, the Daily Drill, mastery and review, exam planning, Focus Mode and iCloud sync.">
+    <meta name="apple-itunes-app" content="app-id=6745554972">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NAATI Vocab">
+    <meta property="og:title" content="Everything in NAATI Vocab">
+    <meta property="og:description" content="Every feature of NAATI Vocab for iPhone, tab by tab: the vocabulary library, four practice modes, the Daily Drill, mastery and review, exam planning, Focus Mode and iCloud sync.">
+    <meta property="og:url" content="https://naativocab.aagstudios.com/features.html">
+    <meta property="og:image" content="https://naativocab.aagstudios.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#010d19">
+    <link rel="canonical" href="https://naativocab.aagstudios.com/features.html">
+    <link rel="icon" href="assets/icon-64.png">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
+    <style>
+        /* NAATI Vocab website. Inlined into every page by Tools/build_site.py.
+           The site wears the app's own surface: night navy, system blue, the system typeface.
+           No web fonts and no scripts: the Privacy Policy says so. */
+
+        :root {
+            color-scheme: light dark;
+            --night: #010d19;
+            --night-2: #0a1a2c;
+            --tile: #010d19;
+            --tile-hover: #0a1a2c;
+            --night-line: rgba(255, 255, 255, 0.14);
+            --on-night: #f3f7fc;
+            --on-night-muted: #a9b8cb;
+            --page: #ffffff;
+            --band: #f3f6fb;
+            --card: #ffffff;
+            --ink: #0b1626;
+            --muted: #536074;
+            --line: #dfe5ee;
+            --blue: #0a84ff;
+            --blue-fill: #006fe0;
+            --blue-fill-hover: #005fc2;
+            --blue-text: #0a63c9;
+            --blue-soft: #e8f2ff;
+            --focus: #0a63c9;
+            --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            --wrap: 70rem;
+            --prose: 40rem;
+            --gap: clamp(4rem, 9vw, 7rem);
+            --r-s: 0.75rem;
+            --r-m: 1.25rem;
+            --r-l: 1.75rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page: #06111f;
+                --band: #0b1929;
+                --card: #0f2034;
+                --ink: #eef3fa;
+                --muted: #9fb0c6;
+                --line: #1c2c40;
+                --blue-text: #6cb2ff;
+                --blue-soft: #0f2a47;
+                --focus: #6cb2ff;
+                --tile: #0f2034;
+                --tile-hover: #16304d;
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: var(--font);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--blue-text); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+        h1, h2, h3, h4, p, ul, ol, dl, figure, table { margin: 0; }
+        ul, ol { padding: 0; list-style: none; }
+
+        .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .skip { position: absolute; left: -999rem; top: 0; z-index: 30; padding: 0.75rem 1rem; background: var(--card); color: var(--ink); }
+        .skip:focus { left: 0.5rem; top: 0.5rem; }
+
+        /* Type */
+        h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+        h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+        h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+        .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; }
+        .small { font-size: 0.875rem; line-height: 1.5; }
+        .muted { color: var(--muted); }
+
+        /* Navigation */
+        .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+        .nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; }
+        .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.75rem; color: var(--ink); font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
+        .brand img { width: 2rem; height: 2rem; border-radius: 22.5%; }
+        .nav-links { display: flex; gap: 0; order: 3; width: 100%; margin: 0 -0.6rem; padding-bottom: 0.35rem; overflow-x: auto; }
+        .nav-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.6rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+        .nav-links a[aria-current] { box-shadow: inset 0 -2px 0 var(--blue); }
+        .pill { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; background: var(--blue-fill); color: #fff; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+        .pill:hover { background: var(--blue-fill-hover); }
+        @media (min-width: 48rem) {
+            .nav-links { order: 0; width: auto; margin: 0 0 0 auto; padding-bottom: 0; overflow: visible; }
+            .nav-links a { min-height: 3.75rem; padding: 0 0.85rem; font-size: 0.9375rem; }
+        }
+
+        /* Screenshots: bare captures, device-shaped corners, no drawn phone. */
+        .shot { position: relative; }
+        .shot img { width: 100%; border-radius: 12% / 5.52%; border: 1px solid var(--night-line); background: var(--night); box-shadow: 0 1.5rem 3rem rgba(1, 13, 25, 0.35); }
+
+        /* The app Store badge is Apple's artwork: fixed size, clear space, no effects. */
+        .badge { display: inline-block; padding: 0.75rem 0; line-height: 0; border-radius: 0.5rem; }
+        .badge img { height: 3.25rem; width: auto; }
+
+        /* Hero */
+        .hero { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); }
+        .hero::after { content: ""; position: absolute; right: -20%; bottom: -55%; width: 90%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(240, 138, 62, 0.34), rgba(52, 46, 120, 0.3) 55%, transparent); pointer-events: none; }
+        .hero .wrap { position: relative; z-index: 1; display: grid; gap: 3rem; padding-top: clamp(3rem, 8vw, 5.5rem); padding-bottom: clamp(3rem, 8vw, 5.5rem); }
+        .hero .lede { margin-top: 1.5rem; max-width: 34rem; color: var(--on-night-muted); }
+        .hero .badge { margin-top: 1.5rem; }
+        .hero-facts { margin-top: 0.75rem; max-width: 30rem; color: var(--on-night-muted); font-size: 0.9375rem; line-height: 1.5; }
+        .hero-facts strong { color: var(--on-night); font-weight: 600; }
+        .hero-shots { display: flex; justify-content: center; align-items: flex-start; padding-bottom: 4%; }
+        .hero-shots .shot { flex: 0 0 36%; margin-top: 9%; }
+        .hero-shots .shot:nth-child(2) { z-index: 1; margin: 0 -4%; }
+        @media (min-width: 62rem) {
+            .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 3rem; align-items: center; }
+        }
+
+        /* Sections */
+        .section { padding: var(--gap) 0; }
+        .section.band { background: var(--band); }
+        .section-head { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+        .section-head p { margin-top: 1rem; color: var(--muted); }
+
+        /* Seven scripts: the one loud element. */
+        .scripts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        .scripts li { display: flex; }
+        .scripts a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 9.5rem; padding: 1.1rem 1.1rem 1rem; background: var(--tile); color: var(--on-night); border-radius: var(--r-m); text-decoration: none; }
+        .scripts a:hover { background: var(--tile-hover); }
+        .scripts a:hover .script-name { text-decoration: underline; text-underline-offset: 0.2em; }
+        .scripts .script-word { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 600; line-height: 1.5; color: #fff; text-align: left; }
+        .scripts .script-word[lang="ur"] { font-size: clamp(1.5rem, 4.4vw, 2.2rem); line-height: 1.9; }
+        .script-name { display: block; font-weight: 600; }
+        .script-meta { display: block; color: var(--on-night-muted); font-size: 0.875rem; }
+        .scripts li:last-child a { background: var(--blue-fill); }
+        .scripts li:last-child a:hover { background: var(--blue-fill-hover); }
+        .scripts li:last-child .script-meta { color: #fff; }
+        @media (min-width: 40rem) { .scripts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+        /* Feature rows */
+        .rows { display: grid; gap: var(--gap); }
+        .row { display: grid; gap: 2rem; align-items: center; }
+        .row-text { max-width: 34rem; }
+        .row-text h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); letter-spacing: -0.02em; }
+        .row-text p { margin-top: 1rem; color: var(--muted); }
+        .row-text .more { margin-top: 1.25rem; font-weight: 600; }
+        .stage { display: flex; justify-content: center; align-items: flex-start; gap: 5%; padding: clamp(1.5rem, 5vw, 3rem); background: var(--night); border-radius: var(--r-l); }
+        .stage .shot { width: min(62%, 17rem); }
+        .stage.pair .shot { width: 46%; max-width: 17rem; }
+        .stage .shot img { box-shadow: none; }
+        .ticks { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+        .ticks li { position: relative; padding-left: 1.6rem; }
+        .ticks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
+        .ticks b { font-weight: 600; }
+        .tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); font-size: 0.75rem; font-weight: 600; vertical-align: 0.1em; }
+        @media (min-width: 56rem) {
+            .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5rem); }
+            .row:nth-child(even) .stage { order: 2; }
+        }
+
+        /* Card grid */
+        .cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+        .cards a { display: block; height: 100%; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); color: inherit; text-decoration: none; }
+        .cards a:hover { border-color: var(--blue); }
+        .cards h3 { font-size: 1.0625rem; }
+        .cards p { margin-top: 0.35rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+        /* Tables */
+        .table-scroll { overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+        th, td { padding: 0.75rem 0.9rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        thead th { border-bottom: 2px solid var(--ink); font-weight: 600; white-space: nowrap; }
+        tbody th { font-weight: 600; }
+        table.wide { font-size: 0.875rem; }
+        table.wide thead th { white-space: normal; vertical-align: bottom; }
+        table.wide th, table.wide td { padding-right: 0.5rem; }
+        td.num, th.num { text-align: right; padding-right: 0; padding-left: 0.9rem; }
+        td.num + td:not(.num), th.num + th:not(.num) { padding-left: 2rem; }
+        .plans tbody th { width: 34%; }
+        .plans td { width: 33%; }
+        .plans .no { color: var(--muted); }
+        .plans thead th:last-child { color: var(--blue-text); }
+
+        /* Statements and limits */
+        .points { display: grid; gap: 1.5rem; }
+        .points h3 { font-size: 1.0625rem; }
+        .points p { margin-top: 0.35rem; color: var(--muted); }
+        @media (min-width: 48rem) { .points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+        .split { display: grid; gap: 2rem; }
+        @media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(2.5rem, 6vw, 5rem); } }
+
+        /* Closing call to action */
+        .cta { background: var(--night); color: var(--on-night); text-align: center; }
+        .cta img.app-icon { width: 5.5rem; height: 5.5rem; margin: 0 auto 1.5rem; border-radius: 22.5%; }
+        .cta p { max-width: 32rem; margin: 1rem auto 0; color: var(--on-night-muted); }
+        .cta .badge { margin-top: 1.25rem; }
+
+        /* Inner page header */
+        .page-head { background: var(--night); color: var(--on-night); }
+        .page-head .wrap { padding-top: clamp(2.5rem, 7vw, 4.5rem); padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+        .page-head h1 { font-size: clamp(2.4rem, 5.5vw, 3.75rem); max-width: 18em; }
+        .page-head .lede { margin-top: 1.25rem; max-width: 38rem; color: var(--on-night-muted); }
+
+        /* Long pages: contents on the side, sections on the right. */
+        .doc-layout { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: var(--gap); }
+        .toc { font-size: 0.9375rem; }
+        .toc a { display: block; padding: 0.4rem 0; color: var(--muted); line-height: 1.35; text-decoration: none; }
+        .toc a:hover { color: var(--ink); text-decoration: underline; }
+        .toc-title { margin-bottom: 0.5rem; font-weight: 600; }
+        .toc-side { display: none; }
+        .toc-inline { margin-bottom: 2rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+        .toc-inline summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: 0 1rem; font-weight: 600; cursor: pointer; list-style: none; }
+        .toc-inline summary::-webkit-details-marker { display: none; }
+        .toc-inline summary::after { content: ""; width: 0.5rem; height: 0.5rem; margin-right: 0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-25%); }
+        .toc-inline[open] summary::after { transform: rotate(-135deg) translateY(-25%); }
+        .toc-inline ol { padding: 0 1rem 0.75rem; }
+        .toc-inline a { padding: 0.65rem 0; }
+        @media (min-width: 62rem) {
+            .doc-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+            .toc-side { display: block; position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
+            .toc-inline { display: none; }
+        }
+
+        /* Prose used by Features, Languages, Pro, Support and the legal pages */
+        .doc { min-width: 0; }
+        .doc > section { padding-bottom: clamp(2.5rem, 6vw, 4rem); margin-bottom: clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid var(--line); }
+        .doc > section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+        .doc h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+        .doc h3 { margin-top: 2rem; }
+        .doc h2 + h3 { margin-top: 1.25rem; }
+        .doc p, .doc ul.list, .doc ol.list, .doc dl, .doc .table-scroll, .doc details.more { margin-top: 1rem; }
+        .doc p, .doc ul.list, .doc ol.list, .doc dl { max-width: var(--prose); }
+        .doc ul.list { padding-left: 1.25rem; list-style: disc; }
+        .doc ul.list li { margin: 0.35rem 0; padding-left: 0.2rem; }
+        .doc ul.list li::marker { color: var(--muted); }
+        .doc dt { margin-top: 1rem; font-weight: 600; }
+        .doc dd { margin: 0.15rem 0 0; color: var(--muted); }
+        .with-shot { display: grid; gap: 2rem; align-items: start; }
+        .with-shot + .with-shot { margin-top: 2.5rem; }
+        @media (min-width: 52rem) {
+            .with-shot { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; }
+            .with-shot .stage { padding: 1.25rem; border-radius: var(--r-m); }
+            .with-shot .stage .shot { width: 100%; }
+            /* Two screenshots need the full width, so they sit under the text. */
+            .with-shot .stage.pair { grid-column: 1 / -1; padding: 2rem; }
+            .with-shot > div:has(+ .stage.pair) { grid-column: 1 / -1; }
+            .with-shot .stage.pair .shot { width: 15rem; }
+        }
+        details.more { border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+        details.more summary { display: flex; align-items: center; min-height: 3rem; padding: 0 1rem; font-weight: 600; cursor: pointer; }
+        details.more > .table-scroll, details.more > p { margin: 0; padding: 0 1rem 1rem; }
+        .note { margin-top: 1.25rem; padding: 1rem 1.25rem; max-width: var(--prose); background: var(--blue-soft); border-radius: var(--r-s); font-size: 0.9375rem; }
+
+        /* Languages page */
+        .lang-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+        .lang-native { color: var(--muted); font-size: 1.5rem; font-weight: 500; }
+        .samples { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+        .sample { padding: 1.1rem 1.25rem; background: var(--night); color: var(--on-night); border-radius: var(--r-m); }
+        .sample .term { font-size: 1.6rem; font-weight: 600; line-height: 1.6; color: #fff; }
+        .sample .meaning { color: #8cc4ff; font-weight: 600; }
+        .sample .ex { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.8; }
+        .sample .ex-en { margin-top: 0.25rem; color: var(--on-night-muted); font-size: 0.9375rem; }
+        .sample p { max-width: none; margin-top: 0; }
+        [lang="ur"] { line-height: 2.1; }
+
+        /* Support */
+        .contact { margin-top: 1.25rem; display: grid; gap: 0.5rem; padding: 1.5rem; background: var(--band); border-radius: var(--r-m); max-width: var(--prose); }
+        .contact a { font-size: 1.25rem; font-weight: 600; }
+        .faq h3 { margin-top: 2.25rem; }
+        .faq h3:first-of-type { margin-top: 1.25rem; }
+
+        /* Legal */
+        .legal .doc section { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; scroll-margin-top: 5.5rem; }
+        .legal .doc h2 { margin-top: 3rem; font-size: 1.5rem; }
+        .legal .doc h3 { margin-top: 2rem; font-size: 1.125rem; }
+        .legal .doc ul { max-width: var(--prose); margin-top: 1rem; padding-left: 1.25rem; list-style: disc; }
+        .legal .doc li { margin: 0.35rem 0; padding-left: 0.2rem; }
+        .legal .doc li::marker { color: var(--muted); }
+        #in-short { max-width: 44rem; padding: 1.5rem 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--r-s); }
+        .legal .doc #in-short h2 { margin-top: 0; font-size: 1.25rem; }
+        #in-short p:last-child { color: var(--muted); font-size: 0.9375rem; }
+        @media (min-width: 62rem) { .legal .doc > section:nth-of-type(2) h2 { margin-top: 2.5rem; } }
+
+        /* Footer */
+        .footer { border-top: 1px solid var(--line); background: var(--band); color: var(--muted); font-size: 0.9375rem; }
+        .footer .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+        .footer-cols { display: grid; gap: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .footer-brand { grid-column: 1 / -1; max-width: 22rem; }
+        .footer-brand .brand { min-height: 0; margin-bottom: 0.75rem; }
+        .footer h2 { margin-bottom: 0.5rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
+        .footer li a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--muted); text-decoration: none; }
+        .footer li a:hover { color: var(--ink); text-decoration: underline; }
+        .footer-legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.55; }
+        .footer-legal p { max-width: 52rem; margin-top: 0.5rem; }
+        @media (min-width: 48rem) {
+            .footer-cols { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+            .footer-brand { grid-column: auto; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .pill, .cards a, .scripts a { transition: background-color 0.15s ease, border-color 0.15s ease; }
+        }
+
+        @media print {
+            :root { --page: #fff; --band: #fff; --card: #fff; --ink: #000; --muted: #333; --line: #999; --blue-text: #000; }
+            .nav, .toc, .skip, .footer-cols, .cta { display: none; }
+            .page-head { background: #fff; color: #000; }
+            .page-head .lede { color: #333; }
+            .doc-layout { display: block; }
+            body { font-size: 11pt; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">NAATI Vocab</a>
+            <nav class="nav-links" aria-label="Site">
+                <a href="features.html" aria-current="page">Features</a>
+                <a href="languages.html">Languages</a>
+                <a href="pro.html">Free and Pro</a>
+                <a href="support.html">Support</a>
+            </nav>
+            <a class="pill" href="https://apps.apple.com/app/id6745554972">Get the app</a>
+        </div>
+    </header>
+
+    <main id="content">
+        <div class="page-head">
+            <div class="wrap">
+                <h1>Everything in the app, tab by tab</h1>
+                <p class="lede">This page follows the app from first launch to Settings and uses the same names you will see on screen. It also says what the app does not do.</p>
+            </div>
+        </div>
+        <div class="wrap doc-layout">
+            <nav class="toc toc-side" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#start">Getting started</a></li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#vocabulary">Vocabulary</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                    <li><a href="#mastery">Mastery and review</a></li>
+                    <li><a href="#progress">XP, goals and streaks</a></li>
+                    <li><a href="#exam">Exam planning</a></li>
+                    <li><a href="#notifications">Reminders</a></li>
+                    <li><a href="#focus">Focus Mode</a></li>
+                    <li><a href="#appearance">Appearance, sound and haptics</a></li>
+                    <li><a href="#settings">Everything in Settings</a></li>
+                    <li><a href="#sync">iCloud sync</a></li>
+                    <li><a href="#not">Not in the app</a></li>
+                </ol>
+            </nav>
+            <article class="doc">
+                <details class="toc toc-inline">
+                    <summary>On this page</summary>
+                    <ol>
+                        <li><a href="#start">Getting started</a></li>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#vocabulary">Vocabulary</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#practice">Practice</a></li>
+                        <li><a href="#mastery">Mastery and review</a></li>
+                        <li><a href="#progress">XP, goals and streaks</a></li>
+                        <li><a href="#exam">Exam planning</a></li>
+                        <li><a href="#notifications">Reminders</a></li>
+                        <li><a href="#focus">Focus Mode</a></li>
+                        <li><a href="#appearance">Appearance, sound and haptics</a></li>
+                        <li><a href="#settings">Everything in Settings</a></li>
+                        <li><a href="#sync">iCloud sync</a></li>
+                        <li><a href="#not">Not in the app</a></li>
+                    </ol>
+                </details>
+                <section id="start">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Getting started</h2>
+                            <p>The first screen asks two things: which language you want to study, and how you want to study.</p>
+                            <ul class="list">
+                                <li><strong>Language.</strong> Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic or Spanish. You can change it later from the Home tab or Settings.</li>
+                                <li><strong>"Just the essentials" or "Full experience".</strong> Essentials gives you a calmer Home tab with fewer progress displays. Full adds XP, streaks, daily quests and achievements. This is the <a href="#focus">Focus Mode</a> setting, and you can switch at any time.</li>
+                            </ul>
+                            <p>After that the app asks once whether it may send notifications. That is the only permission it requests. There is no account to create, no sign-in and no tutorial to click through.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/seven-languages.webp" width="660" height="1434" alt="The Language screen listing Urdu, Hindi, Punjabi, Mandarin, Cantonese, Arabic and Spanish, each with a greeting in its own script."></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="home">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Home</h2>
+                            <p>The Home tab, titled Dashboard, gathers what to do today. A pill at the top shows your language and opens the language list. From top to bottom:</p>
+                            <ul class="list">
+                                <li><strong>Exam countdown.</strong> Days left to the date you set. See <a href="#exam">Exam planning</a>.</li>
+                                <li><strong>Day streak and level.</strong> Your streak, your level and rank, and the XP needed for the next level.</li>
+                                <li><strong>Today's Drill.</strong> Five words from the category of the day. See <a href="#drill">Daily Drill</a>.</li>
+                                <li><strong>Daily Quests.</strong> Three small targets, new each day.</li>
+                                <li><strong>Your Week in Review.</strong> On Mondays, a summary of the week before.</li>
+                                <li><strong>Daily Goal.</strong> A ring showing today's XP against your target.</li>
+                                <li><strong>Words to Review.</strong> How many words are due and how many are still new, with a Start Review button that takes you to the Practice tab.</li>
+                                <li><strong>Your Progress.</strong> Total XP, words mastered in the current language, sessions and accuracy.</li>
+                                <li><strong>Weak Words.</strong> Appears once five or more words qualify.</li>
+                                <li><strong>Practice History.</strong> Your last 30 days.</li>
+                                <li><strong>Achievements.</strong> Your three most recent, and the way into the full gallery.</li>
+                            </ul>
+                            <p>In Focus Mode the Home tab keeps only the exam countdown, Today's Drill, Words to Review, Weak Words and Practice History.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/dashboard-full-2.webp" width="660" height="1434" alt="The Home tab scrolled to the Daily Quests, Daily Goal, Words to Review and Your Progress cards." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vocabulary">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Vocabulary</h2>
+                            <p>The Vocabulary tab is your language's library as one searchable list: all of it with Pro, the free sample without. A banner at the bottom shows how many words Pro would unlock.</p>
+                            <ul class="list">
+                                <li><strong>Search.</strong> One box searches the term, the English meaning, the example sentence and its English translation.</li>
+                                <li><strong>Status filters.</strong> All, New, Learning, Mastered and Review, each with a count. Review shows the words that are due today.</li>
+                                <li><strong>Category filter.</strong> Narrow the list to one of the nine categories. The same filter applies on the Practice tab.</li>
+                                <li><strong>Order.</strong> A to Z by English meaning, or by the term itself if you switch that on in Settings.</li>
+                                <li><strong>Marks.</strong> Each row shows whether the word is new, being learned, mastered or due.</li>
+                            </ul>
+                            <h3 id="word">The word screen</h3>
+                            <p>Tap any word to open it. You see the term, its English meaning, an example sentence in the language, that sentence in English, and the category. Example sentences in Urdu and Arabic are set right to left.</p>
+                            <p>The app's own interface is in English.</p>
+                        </div>
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/vocabulary-list.webp" width="660" height="1434" alt="The Vocabulary tab on the Mandarin track: a search box, status filters with counts, and words listed by English meaning." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/word-cantonese.webp" width="660" height="1434" alt="The word screen on the Cantonese track: the term for interpreter in Traditional Chinese characters, with its meaning and example." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="categories">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Categories</h2>
+                            <p>Nine cards, one for each category: Legal, Medical, Business, Government, Education, Daily Life, Immigration, Social Services and General. Each card carries the category's name in your language as well as in English.</p>
+                            <p>A card shows how many of its words you have mastered, a ring with the percentage, the number of words, and a badge when some are due for review. Tapping a card starts practice in that category.</p>
+                            <p>The number of entries in each category differs by language. The <a href="languages.html">Languages page</a> has the full table.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/categories-mandarin.webp" width="660" height="1434" alt="The Categories tab on the Mandarin track: cards for Legal, Medical, Business, Government, Education and Daily Life, each with its Chinese name, mastered count and word count." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="practice">
+                    <h2>Practice</h2>
+                    <p>The Practice tab has four modes, shown as chips in this order: Classic, Quiz, Speed, Reverse. Every scored mode is multiple choice with up to four options. A correct answer turns green, a wrong one turns red and the right answer is shown. Sounds and haptics mark each answer in Quiz, Speed and the drills; Reverse uses haptics only. Both can be switched off.</p>
+
+                    <div class="with-shot">
+                        <div>
+                            <h3 id="classic">Classic flashcards</h3>
+                            <p>The front of the card shows the term and its example sentence. Tap the card to flip it to the English meaning and translation. Arrow buttons move to the previous and next card (there is no swipe), and the deck wraps around at the end.</p>
+                            <p>Classic is for reading and recall at your own pace. It earns no XP and does not change a word's mastery. The text size is adjustable in Settings.</p>
+
+                            <h3 id="quiz">Quiz</h3>
+                            <p>You see a term with its example sentence and choose its English meaning. Questions come in rounds of ten, with a score, a question counter and an answer-streak flame at the top. The last round of a deck can be shorter. There is no time limit, and a quiz in progress is kept if you look at another tab.</p>
+                            <p>At the end of a round a results screen shows your score, the XP earned, correct and incorrect answers, accuracy, best streak, time taken and words mastered. Practice Again deals the next ten.</p>
+                        </div>
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/flashcard-arabic.webp" width="660" height="1434" alt="A Classic flashcard on the Arabic track showing the term and its example sentence, with the flip button and arrows below." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/quiz-results.webp" width="660" height="1434" alt="The Session Complete screen after a quiz round: the final score, XP earned, and tiles for correct, incorrect, accuracy, best streak, duration and mastered." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+
+                    <div class="with-shot">
+                        <div>
+                            <h3 id="reverse">Reverse <span class="tag">Pro</span></h3>
+                            <p>The other direction: you see the English meaning with an English example and choose the term in your language. Rounds of ten, with a running score and streak.</p>
+
+                            <h3 id="speed">Speed <span class="tag">Pro</span></h3>
+                            <p>After a three-second countdown you have 60 seconds to answer as many terms as you can. The timer changes colour as time runs down. Your best score is kept, and the results screen tells you when you beat it. A round you close early earns nothing.</p>
+                        </div>
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/reverse-quiz.webp" width="660" height="1434" alt="Reverse mode on the Hindi track: the English word student with four Hindi terms to choose from." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/speed-results.webp" width="660" height="1434" alt="The Speed results screen: New high score, 400 points, the XP earned, and the correct, wrong and best counts." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+
+                    <div class="with-shot">
+                        <div>
+                            <h3 id="drill">Daily Drill</h3>
+                            <p>Five words a day, built around one category. The category changes daily and rotates through all nine. The drill picks words that are due for review first, then new ones, and fills up from other categories if the day's category runs short. Finishing it earns a 30 XP bonus once a day, and you can repeat it for ordinary practice.</p>
+                            <p>The Daily Drill draws on the whole library, including for people who have not bought Pro.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/daily-drill.webp" width="660" height="1434" alt="The Daily Life Drill on the Urdu track: question 1 of 5, an Urdu term with four English meanings." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="mastery">
+                    <h2>Mastery and review</h2>
+                    <p>Each word has a level from 0 to 5, equal to the number of correct answers you have given in a row. A wrong answer sets it back to 0. The level decides when the word is next due:</p>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th scope="col">Correct in a row</th><th scope="col">Next review</th><th scope="col">Shown as</th></tr></thead>
+                            <tbody>
+                                <tr><td>Never practised</td><td>Any time</td><td>New</td></tr>
+                                <tr><td>0, after a wrong answer</td><td>Straight away</td><td>Review</td></tr>
+                                <tr><td>1</td><td>After 1 day</td><td>Learning</td></tr>
+                                <tr><td>2</td><td>After 3 days</td><td>Learning</td></tr>
+                                <tr><td>3</td><td>After 7 days</td><td>Learning</td></tr>
+                                <tr><td>4</td><td>After 14 days</td><td>Learning</td></tr>
+                                <tr><td>5</td><td>After 30 days</td><td>Mastered</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>A word that has become due shows as Review until you answer it again, and that includes mastered words after their 30 days. Quiz, Reverse, Speed and both drills update mastery. Classic flashcards do not.</p>
+                    <p>Word progress is kept separately for each language. XP, level, streak, daily goal, achievements and your exam date are shared across all of them.</p>
+
+                    <div class="with-shot">
+                        <div>
+                            <h3 id="weak">Weak Words</h3>
+                            <p>A word counts as weak when you have answered it wrong at least twice and have not yet mastered it. Once you have five, a Weak Words card appears on the Home tab. The list is sorted worst first and shows your accuracy for each word. Drill These starts a quiz on up to 15 of them, drawn from the whole library.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/weak-words.webp" width="660" height="1434" alt="The Weak Words list on the Spanish track: six words to revisit, each with its accuracy and counts, and a Drill These button." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="progress">
+                    <div class="with-shot">
+                        <div>
+                            <h2>XP, goals and streaks</h2>
+                            <p>All of this is optional. <a href="#focus">Focus Mode</a> hides it, and the numbers keep counting quietly in case you want them later.</p>
+
+                            <h3 id="xp">XP</h3>
+                            <p>You earn XP for correct answers in Quiz, Reverse, Speed and the drills. Harder modes pay more per answer, and there are bonuses for answer streaks, a perfect session and your first session of the day.</p>
+
+                            <h3 id="goal">Daily goal</h3>
+                            <p>Pick a daily XP target: Light (50), Regular (100), Serious (150) or Intense (200). Regular is the default. Reaching it earns a 25 XP bonus. You change the target from the Daily Goal card on the Home tab.</p>
+
+                            <h3 id="streak">Streak and streak freezes</h3>
+                            <p>Your streak grows by one on each day you reach your daily goal. Practising without reaching the goal does not count.</p>
+                            <p>Every seventh day of a streak earns a streak freeze. If you miss a single day, a freeze is used automatically and the streak survives. Missing two days in a row resets it. Hide Streak Counter in Settings takes the number off the Home tab without stopping it.</p>
+                        </div>
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/daily-goal-picker.webp" width="660" height="1434" alt="The Daily Goal screen with four targets: Light 50 XP, Regular 100 XP, Serious 150 XP and Intense 200 XP." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/achievements.webp" width="660" height="1434" alt="The Achievements gallery showing 5 of 27 unlocked, with a filter for each group." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+
+                    <h3 id="ranks">Ranks</h3>
+                    <p>There are 15 ranks, each reached at a set amount of XP.</p>
+                    <details class="more">
+                        <summary>All 15 ranks</summary>
+                        <div class="table-scroll">
+                            <table>
+                            <thead><tr>
+                            <th scope="col">Level</th>
+                            <th scope="col">Rank</th>
+                            <th scope="col" class="num">From XP</th>
+                            </tr></thead>
+                            <tbody>
+                            <tr><th scope="row">1</th><td>Beginner</td><td class="num">0</td></tr>
+                            <tr><th scope="row">2</th><td>Novice</td><td class="num">100</td></tr>
+                            <tr><th scope="row">3</th><td>Apprentice</td><td class="num">250</td></tr>
+                            <tr><th scope="row">4</th><td>Student</td><td class="num">500</td></tr>
+                            <tr><th scope="row">5</th><td>Learner</td><td class="num">850</td></tr>
+                            <tr><th scope="row">6</th><td>Scholar</td><td class="num">1,300</td></tr>
+                            <tr><th scope="row">7</th><td>Adept</td><td class="num">1,850</td></tr>
+                            <tr><th scope="row">8</th><td>Skilled</td><td class="num">2,500</td></tr>
+                            <tr><th scope="row">9</th><td>Proficient</td><td class="num">3,300</td></tr>
+                            <tr><th scope="row">10</th><td>Intermediate</td><td class="num">4,200</td></tr>
+                            <tr><th scope="row">15</th><td>Advanced</td><td class="num">10,000</td></tr>
+                            <tr><th scope="row">20</th><td>Expert</td><td class="num">20,000</td></tr>
+                            <tr><th scope="row">25</th><td>Master</td><td class="num">40,000</td></tr>
+                            <tr><th scope="row">30</th><td>Grandmaster</td><td class="num">70,000</td></tr>
+                            <tr><th scope="row">50</th><td>Legend</td><td class="num">150,000</td></tr>
+                            </tbody>
+                            </table>
+                        </div>
+                    </details>
+
+                    <h3 id="achievements">Achievements</h3>
+                    <p>27 achievements in four groups: Streak, Learning, Performance and Special. Each gives bonus XP when unlocked. The three Speed achievements need Pro, and Category Champion is in practice only reachable with it.</p>
+                    <details class="more">
+                        <summary>All 27 achievements</summary>
+                        <div class="table-scroll">
+                            <table>
+                            <thead><tr>
+                            <th scope="col">Achievement</th>
+                            <th scope="col">Group</th>
+                            <th scope="col">How to earn it</th>
+                            <th scope="col" class="num">XP</th>
+                            <th scope="col">Needs Pro</th>
+                            </tr></thead>
+                            <tbody>
+                            <tr><th scope="row">First Step</th><td>Streak</td><td>Complete your first day of practice</td><td class="num">10</td><td></td></tr>
+                            <tr><th scope="row">Getting Started</th><td>Streak</td><td>Maintain a 3 day streak</td><td class="num">25</td><td></td></tr>
+                            <tr><th scope="row">Week Warrior</th><td>Streak</td><td>Maintain a 7 day streak</td><td class="num">50</td><td></td></tr>
+                            <tr><th scope="row">Dedicated</th><td>Streak</td><td>Maintain a 14 day streak</td><td class="num">100</td><td></td></tr>
+                            <tr><th scope="row">Monthly Master</th><td>Streak</td><td>Maintain a 30 day streak</td><td class="num">200</td><td></td></tr>
+                            <tr><th scope="row">Century Club</th><td>Streak</td><td>Maintain a 100 day streak</td><td class="num">500</td><td></td></tr>
+                            <tr><th scope="row">First Words</th><td>Learning</td><td>Master 10 words</td><td class="num">20</td><td></td></tr>
+                            <tr><th scope="row">Word Collector</th><td>Learning</td><td>Master 50 words</td><td class="num">75</td><td></td></tr>
+                            <tr><th scope="row">Vocabulary Builder</th><td>Learning</td><td>Master 100 words</td><td class="num">150</td><td></td></tr>
+                            <tr><th scope="row">Vocabulary Victor</th><td>Learning</td><td>Master 200 words</td><td class="num">300</td><td></td></tr>
+                            <tr><th scope="row">Polyglot</th><td>Learning</td><td>Master 500 words across any languages</td><td class="num">1000</td><td></td></tr>
+                            <tr><th scope="row">Category Champion</th><td>Learning</td><td>Master all words in any category</td><td class="num">100</td><td>In practice</td></tr>
+                            <tr><th scope="row">Perfect Score</th><td>Performance</td><td>Get 100% accuracy in a quiz session</td><td class="num">50</td><td></td></tr>
+                            <tr><th scope="row">Quick Learner</th><td>Performance</td><td>Complete 10 quiz sessions</td><td class="num">50</td><td></td></tr>
+                            <tr><th scope="row">Committed</th><td>Performance</td><td>Complete 50 quiz sessions</td><td class="num">150</td><td></td></tr>
+                            <tr><th scope="row">Unstoppable</th><td>Performance</td><td>Get a 15 answer streak in one session</td><td class="num">75</td><td></td></tr>
+                            <tr><th scope="row">Quick Draw</th><td>Performance</td><td>Answer 10+ in Speed Round</td><td class="num">50</td><td>Yes</td></tr>
+                            <tr><th scope="row">Speed Demon</th><td>Performance</td><td>Answer 20+ in Speed Round</td><td class="num">100</td><td>Yes</td></tr>
+                            <tr><th scope="row">Lightning Fast</th><td>Performance</td><td>Answer 30+ in Speed Round</td><td class="num">200</td><td>Yes</td></tr>
+                            <tr><th scope="row">Rising Star</th><td>Special</td><td>Reach Level 10</td><td class="num">100</td><td></td></tr>
+                            <tr><th scope="row">Expert Status</th><td>Special</td><td>Reach Level 20</td><td class="num">250</td><td></td></tr>
+                            <tr><th scope="row">XP Hunter</th><td>Special</td><td>Earn 1,000 total XP</td><td class="num">50</td><td></td></tr>
+                            <tr><th scope="row">XP Master</th><td>Special</td><td>Earn 10,000 total XP</td><td class="num">200</td><td></td></tr>
+                            <tr><th scope="row">Exam Planner</th><td>Special</td><td>Set your NAATI exam date</td><td class="num">25</td><td></td></tr>
+                            <tr><th scope="row">Drill Sergeant</th><td>Performance</td><td>Complete 7 daily drills</td><td class="num">75</td><td></td></tr>
+                            <tr><th scope="row">Drill Master</th><td>Performance</td><td>Complete 30 daily drills</td><td class="num">250</td><td></td></tr>
+                            <tr><th scope="row">Domain Cycler</th><td>Learning</td><td>Complete a drill in all 9 categories</td><td class="num">100</td><td></td></tr>
+                            </tbody>
+                            </table>
+                        </div>
+                    </details>
+
+                    <h3 id="quests">Daily quests</h3>
+                    <p>Three quests a day, chosen from seven kinds. XP is added as soon as you complete one. People without Pro are never given the two quests that need a Pro mode. Quests can be switched off in Settings.</p>
+                    <div class="table-scroll">
+                        <table>
+                        <thead><tr>
+                        <th scope="col">Quest</th>
+                        <th scope="col" class="num">XP</th>
+                        <th scope="col">Given to</th>
+                        </tr></thead>
+                        <tbody>
+                        <tr><th scope="row">Finish a Reverse Quiz</th><td class="num">30</td><td>Pro</td></tr>
+                        <tr><th scope="row">Run a Speed Round</th><td class="num">30</td><td>Pro</td></tr>
+                        <tr><th scope="row">Complete the Daily Drill</th><td class="num">30</td><td>Everyone</td></tr>
+                        <tr><th scope="row">Answer 20 questions</th><td class="num">35</td><td>Everyone</td></tr>
+                        <tr><th scope="row">Hit a 10-answer streak</th><td class="num">40</td><td>Everyone</td></tr>
+                        <tr><th scope="row">Get a perfect session</th><td class="num">40</td><td>Everyone</td></tr>
+                        <tr><th scope="row">Master 2 new words</th><td class="num">40</td><td>Everyone</td></tr>
+                        </tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="recap">Your Week in Review</h3>
+                    <p>On Mondays, if you practised the week before, a card sums it up: XP earned and how that compares with the previous week, how many of the seven days you practised, your best day, and your current streak.</p>
+
+                    <h3 id="history">Practice History</h3>
+                    <p>A bar chart of your XP for each of the last 30 days, with this week's total, your best day, your average on active days and the number of active days. It records daily totals, not individual sessions.</p>
+
+                    <h3 id="celebrations">Celebrations</h3>
+                    <p>Levelling up, reaching your daily goal and unlocking an achievement are each marked on screen. Levelling up comes with confetti, and so does a quiz round finished at 90% or better. When a streak freeze saves your streak, a short message on the Home tab says so.</p>
+                    <p>In Settings you can set Celebrations to Full, Reduced or Off. Confetti also stays off when your iPhone's Reduce Motion setting is on. Lori, the app's rainbow lorikeet, turns up in a few of these moments, such as the welcome screen and the level-up celebration.</p>
+                </section>
+
+                <section id="exam">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Exam planning</h2>
+                            <p>Under NAATI Exam Goal you can set the date of your test, change it or remove it, and say which test it is: CCL (Credentialed Community Language), Certified Provisional, Certified Translator/Interpreter or Certified Specialist. The choice only changes the wording of the countdown. The vocabulary and features are the same for all four.</p>
+                            <p>With a date set, the Home tab counts down the days, and Settings shows the days left too. If notifications are allowed, the app sends a reminder at 9:00 AM 30, 14, 7 and 1 day before, and on the day itself.</p>
+                            <p>The date is for your own planning. NAATI Vocab is not an exam preparation course and does not predict results.</p>
+
+                            <h3 id="tips">Vocabulary Study Tips</h3>
+                            <p>41 short tips, opened from Settings, with one picked out as today's tip. They are grouped as Study Habits, Meaning and Context, Recall Practice, Quiz Practice, Medical Vocabulary, Legal Vocabulary, Government Vocabulary and Similar Words.</p>
+                        </div>
+                        <div class="stage pair">
+                            <figure class="shot"><img src="assets/exam-setup.webp" width="660" height="1434" alt="The NAATI Exam Goal screen with the exam date and the four test types." loading="lazy" decoding="async"></figure>
+                            <figure class="shot"><img src="assets/study-tips.webp" width="660" height="1434" alt="The Vocabulary Study Tips screen with today&#x27;s tip and the tips grouped under headings." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="notifications">
+                    <h2>Reminders</h2>
+                    <p>The app sends two kinds of notification, both created on your iPhone. Nothing is sent from a server.</p>
+                    <ul class="list">
+                        <li><strong>Daily reminder.</strong> Once a day at the time you choose; 9:00 AM unless you change it. You can switch it off. It is sent whether or not you have already practised that day.</li>
+                        <li><strong>Exam reminders.</strong> The five described under <a href="#exam">Exam planning</a>. They exist only while an exam date is set.</li>
+                    </ul>
+                    <p>Tapping the daily reminder opens the Practice tab.</p>
+                </section>
+
+                <section id="focus">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Focus Mode</h2>
+                            <p>Focus Mode is for people who want to study without points and prizes. It is the "Just the essentials" choice at first launch and a switch in Settings.</p>
+                            <dl>
+                                <dt>It hides</dt>
+                                <dd>The streak and level card, Daily Quests, Your Week in Review, the Daily Goal, Your Progress and the Achievements card, and it turns off the level-up, daily-goal and achievement celebrations.</dd>
+                                <dt>It keeps</dt>
+                                <dd>The exam countdown, Today's Drill, Words to Review, Weak Words, Practice History, and the scores and results inside each practice session.</dd>
+                                <dt>In the background</dt>
+                                <dd>XP, streaks, quests and achievements carry on counting, so nothing is lost if you switch it off.</dd>
+                            </dl>
+                            <p>The Achievements gallery is opened from its card on the Home tab, so it is not reachable while Focus Mode is on.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/focus-dashboard.webp" width="660" height="1434" alt="The Home tab in Focus Mode, showing the exam date card, Today&#x27;s Drill, Words to Review and Practice History." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="appearance">
+                    <div class="with-shot">
+                        <div>
+                            <h2>Appearance, sound and haptics</h2>
+                            <ul class="list">
+                                <li><strong>Theme.</strong> System Default, Light or Dark.</li>
+                                <li><strong>Accent colour.</strong> Blue, Green, Orange, Pink, Purple, Red or Teal.</li>
+                                <li><strong>Flashcard text size.</strong> From 18 to 48 points. It applies to Classic flashcards; the text in quizzes and on the word screen is a fixed size.</li>
+                                <li><strong>List order.</strong> Sort the Vocabulary tab by English meaning or by the term.</li>
+                            </ul>
+                            <h3 id="sound">Sound and haptics</h3>
+                            <p>Sound effects and haptic feedback mark correct and incorrect answers, achievements and other events. They are separate switches, both on to begin with, and Test Sound &amp; Haptics lets you try them. Sound effects follow your iPhone's own volume.</p>
+                        </div>
+                        <div class="stage">
+                            <figure class="shot"><img src="assets/settings-gamification.webp" width="660" height="1434" alt="Settings scrolled to the Gamification, Vocabulary List and Appearance sections, with Focus Mode, Celebrations, Flashcard Text Size, App Theme and Accent Color." loading="lazy" decoding="async"></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings">
+                    <h2>Everything in Settings</h2>
+                    <p>The Settings tab holds every switch mentioned on this page. In order:</p>
+                    <ul class="list">
+                        <li><strong>Upgrade.</strong> Unlock NAATIVocab Pro and Restore Purchase. See <a href="pro.html">Free and Pro</a>.</li>
+                        <li><strong>Language.</strong> Change the language you study.</li>
+                        <li><strong>NAATI Exam Goal.</strong> Your exam date and test type, and Vocabulary Study Tips.</li>
+                        <li><strong>Notifications.</strong> Daily Reminder and Reminder Time.</li>
+                        <li><strong>iCloud Sync.</strong> The switch, Status, Last Request and Sync Now.</li>
+                        <li><strong>Sound &amp; Haptics.</strong> Sound Effects, Haptic Feedback and the test button.</li>
+                        <li><strong>Gamification.</strong> Focus Mode, Celebrations, Daily Quests and Hide Streak Counter. The last three are set aside while Focus Mode is on.</li>
+                        <li><strong>Vocabulary List.</strong> Sort by English meaning or by the term.</li>
+                        <li><strong>Appearance.</strong> Flashcard Text Size, App Theme and Accent Color.</li>
+                        <li><strong>About &amp; Support.</strong> Rate This App, Contact Support, Privacy Policy, Terms of Use and the app version.</li>
+                    </ul>
+                </section>
+
+                <section id="sync">
+                    <h2>iCloud sync</h2>
+                    <p>Sync is optional and off until you turn it on in Settings. It uses your own iCloud account to carry progress between your devices. The developer never receives it.</p>
+                    <dl>
+                        <dt>What it carries</dt>
+                        <dd>Word mastery for every language, XP and its daily history, your streak and freezes, session totals, your best Speed score, achievements, your daily goal, the days you completed a drill, and your exam date and type.</dd>
+                        <dt>What stays on each device</dt>
+                        <dd>Theme and accent colour, sound and notification settings, the language you last chose, and today's quest progress.</dd>
+                    </dl>
+                    <p>Settings shows the status and time of the last sync request and has a Sync Now button. While sync is on, a small iCloud symbol sits at the top of the Home tab. The app can tell you that an update was queued for iCloud. It cannot confirm when another device received it.</p>
+                    <p>Pro is not part of sync. It follows your Apple Account through the App Store, and Restore Purchase brings it to another device.</p>
+                </section>
+
+                <section id="not">
+                    <h2>Not in the app</h2>
+                    <p>So that nothing here is assumed by mistake, NAATI Vocab 2.0 does not have:</p>
+                    <ul class="list">
+                        <li>Spoken audio or pronunciation. Practice is text on screen.</li>
+                        <li>Romanisation, such as pinyin for Mandarin or Jyutping for Cantonese.</li>
+                        <li>A typing or spelling mode. Every scored mode is multiple choice.</li>
+                        <li>Mock exams, test simulation, dialogue or interpreting practice, or any prediction of your result.</li>
+                        <li>An iPad layout, landscape, an Apple Watch app or widgets.</li>
+                        <li>Accounts, leaderboards or sharing.</li>
+                        <li>Favourites, your own word lists or notes.</li>
+                        <li>Export or import of progress, or a button to reset it.</li>
+                    </ul>
+                    <p>The vocabulary was compiled for study and has not been checked or endorsed by NAATI. Use it alongside official material.</p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-cols">
+                <div class="footer-brand">
+                    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">NAATI Vocab</a>
+                    <p>Community vocabulary in seven languages, each paired with English. For iPhone.</p>
+                </div>
+                <nav aria-labelledby="foot-app">
+                    <h2 id="foot-app">The app</h2>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="languages.html">Languages</a></li>
+                        <li><a href="pro.html">Free and Pro</a></li>
+                        <li><a href="https://apps.apple.com/app/id6745554972">View on the App Store</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="foot-help">
+                    <h2 id="foot-help">Help</h2>
+                    <ul>
+                        <li><a href="support.html">Support and questions</a></li>
+                        <li><a href="support.html#restore">Restore a purchase</a></li>
+                        <li><a href="mailto:naativocab@gmail.com">naativocab@gmail.com</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="foot-legal">
+                    <h2 id="foot-legal">Legal</h2>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-legal">
+                <p>© 2026 AAG Studios, Victoria, Australia.</p>
+                <p>NAATI Vocab is an independent study tool. It is not affiliated with, endorsed by, or connected to NAATI (the National Accreditation Authority for Translators and Interpreters).</p>
+                <p>Apple, the Apple logo, iPhone and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
